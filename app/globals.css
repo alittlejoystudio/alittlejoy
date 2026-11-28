@@ -1449,11 +1449,13 @@ p {
 
 /* Script font (Pacifico): hero headline, section headings, prices */
 .hero h1,
-.section-head h2 {
+.section h2 {
   font-family: var(--font-script);
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.35;
 }
+/* Pacifico runs wide, so section headings are set smaller than the serif was */
+.section h2 { font-size: clamp(1.45rem, 3.2vw, 2rem); }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
 .price,
 .price-list strong {
