@@ -18,6 +18,7 @@
   --shadow: 0 10px 30px rgba(128, 100, 95, 0.14);
   --font-body: "Jost", "Noto Sans Thai", system-ui, sans-serif;
   --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+  --font-script: "Pacifico", "Noto Serif Thai", cursive;
 }
 
 html[lang="th"] {
@@ -1445,3 +1446,17 @@ p {
 .is-sold-out .product-img img { filter: grayscale(0.6) opacity(0.7); }
 .is-sold-out h3, .is-sold-out .price { opacity: 0.6; }
 .is-sold-out .qty button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Script font (Pacifico): hero headline, section headings, prices */
+.hero h1,
+.section-head h2 {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.price,
+.price-list strong {
+  font-family: var(--font-script);
+  font-weight: 400;
+}
