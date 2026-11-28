@@ -31,8 +31,9 @@ export default function ProductCard({ product }: { product: Product }) {
             className="play-btn"
             onClick={() => setShowVideo(true)}
             aria-label={`${t("watchVideo")}: ${name}`}
+            title={t("watchVideo")}
           >
-            <span aria-hidden="true">▶</span> {t("watchVideo")}
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>
           </button>
         )}
       </div>

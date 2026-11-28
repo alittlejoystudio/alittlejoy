@@ -101,8 +101,14 @@ export default function BouquetBuilder() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.image} alt={name} loading="lazy" />
                   {s.video && (
-                    <button type="button" className="play-btn" onClick={() => setVideo(s)} aria-label={`${t("watchVideo")}: ${name}`}>
-                      <span aria-hidden="true">▶</span> {t("watchVideo")}
+                    <button
+                      type="button"
+                      className="play-btn"
+                      onClick={() => setVideo(s)}
+                      aria-label={`${t("watchVideo")}: ${name}`}
+                      title={t("watchVideo")}
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>
                     </button>
                   )}
                 </div>
@@ -134,6 +140,8 @@ export default function BouquetBuilder() {
             main: BOUQUET.includedMain,
             filler: BOUQUET.includedFiller,
           })}
+          <br />
+          {t("stemSub2")}
         </p>
       </div>
 
