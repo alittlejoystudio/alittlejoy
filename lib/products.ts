@@ -97,15 +97,16 @@ const stem = (id: string, role: Stem["role"], en: string, th: string, photo = fa
 });
 
 // MAIN flowers (ดอกหลัก) first, then FILLER flowers (ดอกเสริม).
+// Flowers with real photos come first; the two tulips (still drawings) are last.
 // The filler flowers below are placeholders: rename them and add your own photos.
 export const stems: Stem[] = [
   stem("hydrangea-blue", "main", "Hydrangea - Blue", "ไฮเดรนเยีย - สีน้ำเงิน", true),
   stem("rose-white", "main", "Rose - White", "กุหลาบ - สีขาว", true),
-  stem("tulip-purple", "main", "Tulip - Purple", "ทิวลิป - สีม่วง"),
   stem("sakura-yellow", "main", "Sakura - Yellow", "ซากุระ - สีเหลือง", true),
-  stem("tulip-pink", "main", "Tulip - Pink", "ทิวลิป - สีชมพู"),
   stem("lily-red", "main", "Lily - Red", "ลิลลี่ - สีแดง", true),
   stem("dogwood-pink", "main", "Dogwood - Pink", "ดอกด็อกวู้ด - สีชมพู", true),
+  stem("tulip-purple", "main", "Tulip - Purple", "ทิวลิป - สีม่วง"),
+  stem("tulip-pink", "main", "Tulip - Pink", "ทิวลิป - สีชมพู"),
   stem("baby-breath-white", "filler", "Baby's Breath - White", "ยิปโซ - สีขาว"),
   stem("lavender-purple", "filler", "Lavender - Purple", "ลาเวนเดอร์ - สีม่วง"),
   stem("daisy-white", "filler", "Mini Daisy - White", "เดซี่จิ๋ว - สีขาว"),
