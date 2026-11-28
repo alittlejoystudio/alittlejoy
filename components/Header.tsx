@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/lang";
 import { useCart } from "@/lib/cart";
+import { siteConfig } from "@/lib/config";
 
 export default function Header() {
   const { lang, setLang, t } = useLang();
@@ -22,14 +23,16 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
-          <button
-            type="button"
-            className="pill-btn"
-            onClick={() => setLang(lang === "en" ? "th" : "en")}
-            aria-label={t("language")}
-          >
-            {lang === "en" ? "ไทย" : "EN"}
-          </button>
+          {siteConfig.showLanguageSwitch && (
+            <button
+              type="button"
+              className="pill-btn"
+              onClick={() => setLang(lang === "en" ? "th" : "en")}
+              aria-label={t("language")}
+            >
+              {lang === "en" ? "ไทย" : "EN"}
+            </button>
+          )}
           <button
             type="button"
             className="pill-btn cart-btn"

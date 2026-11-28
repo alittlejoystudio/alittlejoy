@@ -3,6 +3,10 @@
 export const siteConfig = {
   name: "A Little Joy Studio",
 
+  // Language button (EN / ไทย) in the header. false = hidden and the site stays in English.
+  // Set to true to bring the Thai version back (all Thai text is still in lib/i18n.ts).
+  showLanguageSwitch: false,
+
   // Added to every order that has at least one item. Set to 0 for free shipping.
   shippingFee: 40,
 

@@ -10,6 +10,7 @@ import {
 } from "react";
 import { dict, type Dict, type Lang } from "./i18n";
 import type { Localized } from "./products";
+import { siteConfig } from "./config";
 
 type LangCtx = {
   lang: Lang;
@@ -24,6 +25,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
+    if (!siteConfig.showLanguageSwitch) return; // Thai is switched off: always English
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === "en" || saved === "th") setLangState(saved);
