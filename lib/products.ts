@@ -6,6 +6,7 @@ export type Product = {
   price: number; // Thai baht
   image: string;
   video?: string; // optional: shows a "Watch video" button on the card
+  soldOut?: boolean; // add  soldOut: true,  to show "Sold out" and stop customers adding it
 };
 
 // PRODUCT PHOTOS: each product's picture is the `image` line below.
@@ -86,14 +87,20 @@ export type Stem = {
   name: Localized;
   image: string; // swap for your own photo (portrait 4:5, about 800 x 1000 px) in public/products/
   video?: string;
+  soldOut?: boolean; // set automatically from the soldOutStems list below
 };
 
-const stem = (id: string, role: Stem["role"], en: string, th: string, photo = false): Stem => ({
+// STEMS OUT OF STOCK: list their ids here, e.g. ["lily-red", "daisy-white"]. Remove the id when back in stock.
+export const soldOutStems: string[] = [];
+
+// media: false = drawing only, "photo" = public/products/stem-<id>.jpg, true = that photo AND stem-<id>.mp4 (video button).
+const stem = (id: string, role: Stem["role"], en: string, th: string, media: boolean | "photo" = false): Stem => ({
   id,
   role,
   name: { en, th },
-  image: `/products/stem-${id}.${photo ? "jpg" : "svg"}`,
-  video: photo ? `/products/stem-${id}.mp4` : undefined,
+  image: `/products/stem-${id}.${media ? "jpg" : "svg"}`,
+  video: media === true ? `/products/stem-${id}.mp4` : undefined,
+  soldOut: soldOutStems.includes(id),
 });
 
 // MAIN flowers (ดอกหลัก) first, then FILLER flowers (ดอกเสริม).

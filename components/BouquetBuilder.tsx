@@ -96,10 +96,11 @@ export default function BouquetBuilder() {
             const name = pick(s.name, lang);
             const n = counts[s.id] || 0;
             return (
-              <article key={s.id} className={`card product stem-card ${n > 0 ? "picked" : ""}`}>
+              <article key={s.id} className={`card product stem-card ${n > 0 ? "picked" : ""} ${s.soldOut ? "is-sold-out" : ""}`}>
                 <div className="product-img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.image} alt={name} loading="lazy" />
+                  {s.soldOut && <span className="sold-out-badge">{t("soldOut")}</span>}
                   {s.video && (
                     <button
                       type="button"
@@ -118,7 +119,7 @@ export default function BouquetBuilder() {
                     −
                   </button>
                   <span>{n}</span>
-                  <button type="button" onClick={() => change(s.id, 1)} aria-label={t("increase")}>
+                  <button type="button" onClick={() => change(s.id, 1)} aria-label={t("increase")} disabled={s.soldOut}>
                     +
                   </button>
                 </div>

@@ -21,10 +21,11 @@ export default function ProductCard({ product }: { product: Product }) {
   const [showVideo, setShowVideo] = useState(false);
 
   return (
-    <article className="card product">
+    <article className={`card product ${product.soldOut ? "is-sold-out" : ""}`}>
       <div className="product-img">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={product.image} alt={name} loading="lazy" />
+        {product.soldOut && <span className="sold-out-badge">{t("soldOut")}</span>}
         {product.video && (
           <button
             type="button"
@@ -55,8 +56,9 @@ export default function ProductCard({ product }: { product: Product }) {
           <span>{inCart}</span>
           <button
             type="button"
+            disabled={product.soldOut}
             aria-label={`${t("addToCart")}: ${name}`}
-            title={t("addToCart")}
+            title={product.soldOut ? t("soldOut") : t("addToCart")}
             onClick={() => {
               add(product.id);
               if (inCart === 0) setOpen(true); // first one opens the cart so add-ons can be picked

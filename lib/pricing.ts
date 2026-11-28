@@ -45,7 +45,7 @@ function cleanStems(raw: Record<string, unknown> | undefined): StemCounts {
   const out: StemCounts = {};
   for (const [id, v] of Object.entries(raw ?? {})) {
     const n = Math.floor(Number(v));
-    if (getStem(id) && n > 0) out[id] = Math.min(BOUQUET.maxPerStem, n);
+    if (getStem(id) && !getStem(id)?.soldOut && n > 0) out[id] = Math.min(BOUQUET.maxPerStem, n);
   }
   return out;
 }
@@ -54,7 +54,7 @@ export function priceItems(items: RawItem[]): Pricing {
   const lines: OrderLine[] = [];
   items.forEach((item, i) => {
     const product = getProduct(item.id);
-    if (!product || !(item.qty > 0)) return;
+    if (!product || product.soldOut || !(item.qty > 0)) return;
     const opts: Opts = {};
     for (const a of ADDONS) if (item.opts?.[a.id] === true) opts[a.id] = true;
     const custom = product.id === "custom-bouquet";

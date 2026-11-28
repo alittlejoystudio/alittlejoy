@@ -33,6 +33,7 @@ const en = {
   pickOne: "Pick at least one flower",
   stemNote: "Your own pick of stems. We make it and ship it as one bouquet.",
   stemsLabel: "Flowers",
+  soldOut: "Sold out",
   ribbonTitle: "Ribbon colour",
   // Photo descriptions (alt text). Update these when you replace the photos in components/Home.tsx.
   beadGardenAlt: "Three handmade beaded flower bouquets in small glass jars with ribbon bows",
@@ -182,6 +183,7 @@ const th: Dict = {
   pickOne: "กรุณาเลือกอย่างน้อย 1 ดอก",
   stemNote: "ช่อที่คุณเลือกดอกเอง เราจะจัดเป็นช่อและจัดส่งให้",
   stemsLabel: "ดอกไม้",
+  soldOut: "สินค้าหมด",
   ribbonTitle: "สีริบบิ้น",
   beadGardenAlt: "ช่อดอกไม้ลูกปัดทำมือสามช่อในขวดแก้วใบเล็ก ผูกริบบิ้น",
   addToCart: "ใส่ตะกร้า",
