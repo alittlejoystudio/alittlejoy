@@ -13,7 +13,16 @@ const VISIBLE = 5; // more than this many stems in a row -> the row scrolls side
 function Row({ children, count }: { children: React.ReactNode; count: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ left: false, right: true });
-  const scrolls = count > VISIBLE;
+  // On phones every row (main and filler) is a swipeable gallery, so both lists look and work the same.
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 599px)");
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const scrolls = count > VISIBLE || phone;
 
   const update = useCallback(() => {
     const el = ref.current;
