@@ -1469,7 +1469,12 @@ p {
 .section h2 { font-size: clamp(1.45rem, 3.2vw, 2rem); }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
 .price,
-.price-list strong {
+.price-ask {
   font-family: var(--font-script);
   font-weight: 400;
+}
+/* "from" prices in the Paint Me Pretty list use the normal body font */
+.price-list strong {
+  font-family: var(--font-body);
+  font-weight: 700;
 }
