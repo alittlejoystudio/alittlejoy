@@ -346,9 +346,20 @@ p {
   .hero-grid {
     grid-template-columns: 1fr;
   }
-  .hero-art {
-    order: -1;
+  /* Mobile order: 1 logo, 2 text, 3 photo, 4 Shop now button.
+     .hero-text is "unwrapped" (display: contents) so its children can be ordered with the photo. */
+  .hero-grid {
+    gap: 0;
   }
+  .hero-text {
+    display: contents;
+  }
+  .hero-text .hero-seal { order: 1; }
+  .hero-text .eyebrow,
+  .hero-text h1,
+  .hero-text .lead { order: 2; }
+  .hero-art { order: 3; margin: 8px 0 24px; }
+  .hero-text .btn { order: 4; justify-self: start; }
   .hero-art img {
     max-width: 300px;
   }
