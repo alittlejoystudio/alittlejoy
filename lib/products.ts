@@ -116,6 +116,7 @@ export const stems: Stem[] = [
   stem("tulip-pink", "main", "Tulip - Pink", "ทิวลิป - สีชมพู"),
   stem("aster-blue", "filler", "Aster - Blue", "แอสเตอร์ - สีน้ำเงิน", true),
   stem("aster-yellow", "filler", "Aster - Yellow", "แอสเตอร์ - สีเหลือง", true),
+  stem("shops-choice", "filler", "Shop's Choice", "ให้ร้านเลือกให้"),
   stem("baby-breath-white", "filler", "Baby's Breath - White", "ยิปโซ - สีขาว"),
   stem("lavender-purple", "filler", "Lavender - Purple", "ลาเวนเดอร์ - สีม่วง"),
   stem("daisy-white", "filler", "Mini Daisy - White", "เดซี่จิ๋ว - สีขาว"),
