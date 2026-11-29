@@ -124,9 +124,14 @@ export default function CartDrawer() {
                 <span>{t("total")}</span>
                 <span>{money(total)}</span>
               </div>
-              <Link href="/checkout" className="btn block" onClick={() => setOpen(false)}>
-                {t("checkout")}
-              </Link>
+              <div className="drawer-actions">
+                <button type="button" className="btn alt" onClick={() => setOpen(false)}>
+                  {t("continueShopping")}
+                </button>
+                <Link href="/checkout" className="btn" onClick={() => setOpen(false)}>
+                  {t("checkout")}
+                </Link>
+              </div>
             </div>
           </>
         )}

@@ -680,6 +680,19 @@ p {
   background: #fff;
 }
 
+/* "Continue shopping" and "Checkout" side by side */
+.drawer-actions {
+  display: flex;
+  gap: 10px;
+}
+.drawer-actions .btn {
+  flex: 1;
+  padding-left: 12px;
+  padding-right: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .row {
   display: flex;
   justify-content: space-between;
