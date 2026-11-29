@@ -73,6 +73,7 @@ export default function BouquetBuilder() {
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [ribbon, setRibbon] = useState<string>(RIBBONS[0].id);
   const [video, setVideo] = useState<Stem | null>(null);
+  const [photo, setPhoto] = useState<Stem | null>(null);
 
   const price = bouquetPrice(counts);
   const total = price.main + price.filler;
@@ -109,8 +110,8 @@ export default function BouquetBuilder() {
                 <div className="product-img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.image} alt={name} loading="lazy" />
-                  {!s.video && s.image.endsWith(".jpg") && (
-                    <button type="button" className="photo-zoom" onClick={() => setVideo(s)} aria-label={name} />
+                  {s.image.endsWith(".jpg") && (
+                    <button type="button" className="photo-zoom" onClick={() => setPhoto(s)} aria-label={name} />
                   )}
                   {s.soldOut && <span className="sold-out-badge">{t("soldOut")}</span>}
                   {s.video && (
@@ -219,9 +220,10 @@ export default function BouquetBuilder() {
         </button>
       </div>
 
-      {video && (
+      {video?.video && (
         <VideoModal src={video.video} poster={video.image} title={pick(video.name, lang)} onClose={() => setVideo(null)} />
       )}
+      {photo && <VideoModal poster={photo.image} title={pick(photo.name, lang)} onClose={() => setPhoto(null)} />}
     </div>
   );
 }
