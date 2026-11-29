@@ -256,7 +256,7 @@ p {
 }
 
 .logo span {
-  color: var(--ink);
+  color: inherit; /* same colour as "A Little Joy" */
   font-weight: 700; /* same weight as "A Little Joy" */
 }
 
