@@ -109,6 +109,9 @@ export default function BouquetBuilder() {
                 <div className="product-img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.image} alt={name} loading="lazy" />
+                  {!s.video && s.image.endsWith(".jpg") && (
+                    <button type="button" className="photo-zoom" onClick={() => setVideo(s)} aria-label={name} />
+                  )}
                   {s.soldOut && <span className="sold-out-badge">{t("soldOut")}</span>}
                   {s.video && (
                     <button
@@ -216,7 +219,7 @@ export default function BouquetBuilder() {
         </button>
       </div>
 
-      {video?.video && (
+      {video && (
         <VideoModal src={video.video} poster={video.image} title={pick(video.name, lang)} onClose={() => setVideo(null)} />
       )}
     </div>

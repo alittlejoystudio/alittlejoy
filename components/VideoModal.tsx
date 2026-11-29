@@ -10,7 +10,7 @@ export default function VideoModal({
   title,
   onClose,
 }: {
-  src: string;
+  src?: string;
   poster: string;
   title: string;
   onClose: () => void;
@@ -38,7 +38,12 @@ export default function VideoModal({
         <button ref={closeRef} type="button" className="video-close" onClick={onClose} aria-label={t("close")}>
           ✕
         </button>
-        <video src={src} poster={poster} controls autoPlay playsInline preload="metadata" />
+        {src ? (
+          <video src={src} poster={poster} controls autoPlay playsInline preload="metadata" />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={poster} alt={title} className="video-photo" />
+        )}
         <p className="video-title">{title}</p>
       </div>
     </div>
