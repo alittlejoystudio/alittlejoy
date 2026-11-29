@@ -112,12 +112,12 @@ export const stems: Stem[] = [
   stem("sakura-yellow", "main", "Sakura - Yellow", "ซากุระ - สีเหลือง", true),
   stem("lily-red", "main", "Lily - Red", "ลิลลี่ - สีแดง", true),
   stem("dogwood-pink", "main", "Dogwood - Pink", "ดอกด็อกวู้ด - สีชมพู", true),
-  stem("tulip-purple", "main", "Tulip - Purple", "ทิวลิป - สีม่วง"),
-  stem("tulip-pink", "main", "Tulip - Pink", "ทิวลิป - สีชมพู"),
+  stem("tulip-pearl", "main", "Tulip - Pearl", "ทิวลิป - สีมุก", true),
+  stem("tulip-pink", "main", "Tulip - Pink (Mixed)", "ทิวลิป - สีชมพู (คละแบบ)", "photo"),
   stem("aster-blue", "filler", "Aster - Blue", "แอสเตอร์ - สีน้ำเงิน", true),
   stem("aster-yellow", "filler", "Aster - Yellow", "แอสเตอร์ - สีเหลือง", true),
-  stem("shops-choice", "filler", "Shop's Choice", "ให้ร้านเลือกให้", "photo"),
   stem("gypso-white","filler","Gypso - White","ยิปโซ - สีขาว",true),
+  stem("shops-choice", "filler", "Shop's Choice", "ให้ร้านเลือกให้", "photo"),
 ];
 
 // RIBBON COLOURS for custom bouquets. Add, remove or rename colours here (hex = the swatch colour shown on the page).
