@@ -118,8 +118,6 @@ export const stems: Stem[] = [
   stem("aster-yellow", "filler", "Aster - Yellow", "แอสเตอร์ - สีเหลือง", true),
   stem("shops-choice", "filler", "Shop's Choice", "ให้ร้านเลือกให้"),
   stem("baby-breath-white", "filler", "Baby's Breath - White", "ยิปโซ - สีขาว"),
-  stem("lavender-purple", "filler", "Lavender - Purple", "ลาเวนเดอร์ - สีม่วง"),
-  stem("daisy-white", "filler", "Mini Daisy - White", "เดซี่จิ๋ว - สีขาว"),
 ];
 
 // RIBBON COLOURS for custom bouquets. Add, remove or rename colours here (hex = the swatch colour shown on the page).
