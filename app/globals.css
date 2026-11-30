@@ -1483,7 +1483,8 @@ p {
 }
 /* Pacifico runs wide, so section headings are set smaller than the serif was */
 .section h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
-.hero h1 { font-size: clamp(2.4rem, 6.4vw, 3.7rem); }
+.hero h1 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); } /* same size as the section headings */
+#bead-garden h2 { font-family: var(--font-script); } /* Little Bead Garden stays in Pacifico */
 .price,
 .price-ask {
   font-family: var(--font-script);

@@ -32,7 +32,19 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero-seal" src="/logo/seal-dusty-rose.svg" alt="A Little Joy Studio" width="150" height="150" />
             <p className="eyebrow">{t("tagline")}</p>
-            <h1>{t("heroTitle")}</h1>
+            <h1>
+              {(() => {
+                const [first, ...rest] = t("heroTitle").split(", ");
+                return rest.length ? (
+                  <>
+                    {first},<br />
+                    {rest.join(", ")}
+                  </>
+                ) : (
+                  first
+                );
+              })()}
+            </h1>
             <p className="lead">{t("heroText")}</p>
             <a href="#bead-garden" className="btn">
               {t("shopNow")}
