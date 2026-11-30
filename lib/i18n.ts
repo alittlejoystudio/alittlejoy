@@ -57,7 +57,7 @@ const en = {
   liveText:
     "Live event calligraphy and painting, with bespoke personalization services across Thailand. Through hand-crafted artistry, we transform meaningful moments into elegant keepsakes, bringing a personal and memorable touch to each event. We collaborate closely with every client to create experiences that feel both luxurious and meaningful.",
   liveBrand: "Also open to brand collaborations and brand activations.",
-  liveTag1: "Live calligraphy",
+  liveTag1: "Live calligraphy/engraving",
   liveTag2: "Live painting",
   liveTag3: "Bespoke personalization",
   liveTag4: "Brand collaboration & activation",
@@ -205,7 +205,7 @@ const th: Dict = {
   liveText:
     "บริการเขียนคำอวยพรและวาดภาพสดในงานอีเวนต์ พร้อมงานสั่งทำพิเศษเฉพาะบุคคลทั่วประเทศไทย ด้วยงานฝีมือที่ใส่ใจทุกรายละเอียด เราเปลี่ยนช่วงเวลาที่มีความหมายให้กลายเป็นของที่ระลึกอันงดงาม เพิ่มความเป็นส่วนตัวและความทรงจำที่น่าประทับใจให้กับทุกงาน เราทำงานร่วมกับลูกค้าอย่างใกล้ชิด เพื่อสร้างประสบการณ์ที่หรูหราและมีความหมาย",
   liveBrand: "พร้อมร่วมงานกับแบรนด์และจัดกิจกรรมแบรนด์แอคติเวชันด้วยเช่นกัน",
-  liveTag1: "เขียนคำอวยพรสด",
+  liveTag1: "เขียนคำอวยพรสด/แกะสลัก",
   liveTag2: "วาดภาพสด",
   liveTag3: "งานสั่งทำพิเศษเฉพาะบุคคล",
   liveTag4: "ความร่วมมือและแบรนด์แอคติเวชัน",

@@ -177,7 +177,11 @@ export default function Home() {
             <p className="eyebrow">{t("liveEyebrow")}</p>
             <h2>{t("liveTitle")}</h2>
             <ul className="tag-row">
-              {(["liveTag1", "liveTag2", "liveTag3", "liveTag4"] as const).map((k) => (
+              {(["liveTag2", "liveTag1"] as const).map((k) => (
+                <li key={k}>{t(k)}</li>
+              ))}
+              <li className="tag-break" aria-hidden="true" />
+              {(["liveTag3", "liveTag4"] as const).map((k) => (
                 <li key={k}>{t(k)}</li>
               ))}
             </ul>

@@ -988,11 +988,12 @@ p {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin: 18px 0 22px;
+  gap: 0 10px;
+  margin: 18px 0 12px;
   padding: 0;
 }
 .tag-row li {
+  margin-bottom: 10px;
   padding: 6px 16px;
   border-radius: 999px;
   border: 1px solid var(--dusty);
@@ -1018,6 +1019,15 @@ p {
 }
 .live-split .tag-row {
   justify-content: flex-start;
+}
+/* forces the next two buttons onto a new row */
+.tag-row .tag-break {
+  flex-basis: 100%;
+  height: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: none;
 }
 @media (max-width: 760px) {
   .live-split .tag-row {
