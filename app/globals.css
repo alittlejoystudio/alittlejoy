@@ -338,7 +338,7 @@ p {
 
 .hero-art img {
   width: 100%;
-  max-width: 460px;
+  max-width: 380px;
   margin: 0 auto;
   border-radius: 40px;
   box-shadow: var(--shadow);
