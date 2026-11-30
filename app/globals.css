@@ -111,7 +111,7 @@ p {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--rose-dark);
-  margin-bottom: 0.9rem;
+  margin-bottom: 1.5rem;
 }
 
 /* Buttons */
@@ -333,7 +333,7 @@ p {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 40px;
-  align-items: center;
+  align-items: start; /* logo top lines up with the top of the photo */
 }
 
 .hero-art img {
@@ -913,15 +913,13 @@ p {
   display: block;
   width: 150px;
   height: 150px;
-  margin: 0 0 14px;
-  transform: translateY(-60px); /* moves the seal up without changing the layout; bigger number = higher */
+  margin: -8px 0 8px; /* -8px: the photo is tilted, so its top corner sits slightly higher */
 }
 @media (max-width: 760px) {
   .hero-seal {
     width: 120px;
     height: 120px;
-    transform: translateY(-30px);
-    margin-bottom: 8px;
+    margin: -28px 0 6px;
   }
 }
 
