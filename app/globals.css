@@ -19,6 +19,7 @@
   --font-body: "Jost", "Noto Sans Thai", system-ui, sans-serif;
   --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
   --font-script: "Pacifico", "Noto Serif Thai", cursive;
+  --font-heading: "Sriracha", "Noto Serif Thai", cursive;
 }
 
 html[lang="th"] {
@@ -1476,13 +1477,13 @@ p {
 /* Script font (Pacifico): hero headline, section headings, prices */
 .hero h1,
 .section h2 {
-  font-family: var(--font-script);
+  font-family: var(--font-heading); /* Sriracha */
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 /* Pacifico runs wide, so section headings are set smaller than the serif was */
-.section h2 { font-size: clamp(1.45rem, 3.2vw, 2rem); }
-.hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.section h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+.hero h1 { font-size: clamp(2.4rem, 6.4vw, 3.7rem); }
 .price,
 .price-ask {
   font-family: var(--font-script);
