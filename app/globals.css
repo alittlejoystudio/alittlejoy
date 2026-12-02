@@ -1,21 +1,22 @@
 :root {
-  /* Brand palette */
-  --ivory: #f7f1e7;
-  --blush: #f5eae7;
-  --dusty: #e8c9c6;
-  --sage: #b7bda5;
-  --mocha: #80645f;
+  /* Brand palette (Pantone-based) */
+  --ivory: #f1e9df;      /* 01 Warm Cream - primary background */
+  --blush: #f2e2e0;      /* 05 Muted Blush - soft accent */
+  --dusty: #b8a99a;      /* 04 Warm Greige */
+  --sage: #b1a992;       /* 02 Soft Sage - signature */
+  --mocha: #68745f;      /* 03 Deep Botanical */
+  --espresso: #403e38;   /* 06 Soft Espresso - text */
 
   --cream: var(--ivory);
   --rose: var(--mocha);
-  --rose-dark: #6a504b;
-  --lav: var(--dusty);
+  --rose-dark: #535d4a;
+  --lav: #e6dccf;
   --butter: var(--blush);
-  --ink: #4e3b37;
-  --muted: #80645f;
-  --line: #e8c9c6;
+  --ink: var(--espresso);
+  --muted: #6b675e;
+  --line: #d9cebf;
   --radius: 22px;
-  --shadow: 0 10px 30px rgba(128, 100, 95, 0.14);
+  --shadow: 0 10px 30px rgba(64, 62, 56, 0.14);
   --font-body: "Jost", "Noto Sans Thai", system-ui, sans-serif;
   --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
   --font-script: "Pacifico", "Noto Serif Thai", cursive;
@@ -102,7 +103,7 @@ p {
 
 .lead {
   font-size: 1.15rem;
-  color: #5e4741;
+  color: #4a4741;
 }
 
 .eyebrow {
@@ -154,24 +155,24 @@ p {
 
 /* Second action button: solid sage, so it carries the same weight as the brown button next to it. */
 .btn.alt {
-  background: var(--sage);
-  border-color: var(--sage);
+  background: var(--espresso);
+  border-color: var(--espresso);
   color: #fff;
 }
 .btn.alt:hover {
-  background: #a5ac90;
-  border-color: #a5ac90;
+  background: #2c2b27;
+  border-color: #2c2b27;
 }
 
 /* On the sage "Custom orders" band the sage button would disappear, so it is a deeper sage here. */
 .tint-sage .btn.alt {
-  background: #7d8866;
-  border-color: #7d8866;
+  background: var(--espresso);
+  border-color: var(--espresso);
   color: #fff;
 }
 .tint-sage .btn.alt:hover {
-  background: #6b7656;
-  border-color: #6b7656;
+  background: #2c2b27;
+  border-color: #2c2b27;
 }
 
 .btn.block {
@@ -233,7 +234,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(247, 241, 231, 0.92);
+  background: rgba(241, 233, 223, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -326,7 +327,7 @@ p {
 .hero {
   padding: 48px 0 24px;
   background: radial-gradient(circle at 85% 10%, var(--blush), transparent 45%),
-    radial-gradient(circle at 5% 90%, rgba(183, 189, 165, 0.4), transparent 50%);
+    radial-gradient(circle at 5% 90%, rgba(177, 169, 146, 0.4), transparent 50%);
 }
 
 .hero-grid {
@@ -415,7 +416,7 @@ p {
   width: 30px;
   height: 30px;
   padding: 0 0 0 2px; /* nudges the triangle so it looks centred */
-  background: rgba(78, 59, 55, 0.82);
+  background: rgba(64, 62, 56, 0.82);
   color: var(--ivory);
   border: 0;
   border-radius: 50%;
@@ -438,7 +439,7 @@ p {
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(78, 59, 55, 0.82);
+  background: rgba(64, 62, 56, 0.82);
 }
 
 .video-box {
@@ -517,7 +518,7 @@ p {
 }
 
 .banner p {
-  color: #5e4741;
+  color: #4a4741;
   margin-bottom: 0;
 }
 
@@ -564,7 +565,7 @@ p {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(78, 59, 55, 0.35);
+  background: rgba(64, 62, 56, 0.35);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
@@ -588,7 +589,7 @@ p {
   flex-direction: column;
   transform: translateX(105%);
   transition: transform 0.25s ease;
-  box-shadow: -10px 0 40px rgba(78, 59, 55, 0.18);
+  box-shadow: -10px 0 40px rgba(64, 62, 56, 0.18);
   visibility: hidden;
 }
 
@@ -700,7 +701,7 @@ p {
   display: flex;
   justify-content: space-between;
   padding: 3px 0;
-  color: #5e4741;
+  color: #4a4741;
 }
 
 .row.total {
@@ -1103,7 +1104,7 @@ p {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(78, 59, 55, 0.78);
+  background: rgba(64, 62, 56, 0.78);
   color: #fff;
   font-size: 0.7rem;
   padding-left: 2px;
