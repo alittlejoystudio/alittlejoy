@@ -502,13 +502,13 @@ p {
 }
 
 .split-art .play-big {
-  left: 50%;
-  top: 50%;
-  bottom: auto;
-  width: 72px;
-  height: 72px;
-  padding: 0 0 0 5px;
-  transform: translate(-50%, -50%);
+  left: 20px;
+  bottom: 20px;
+  top: auto;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  box-sizing: border-box;
   background: rgba(64, 62, 56, 0.72);
   border: 2px solid rgba(241, 233, 223, 0.85);
   transition: background 0.2s ease, transform 0.2s ease;
@@ -516,7 +516,7 @@ p {
 
 .split-art .play-big:hover {
   background: var(--mocha);
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: scale(1.06);
 }
 
 .split-art img {

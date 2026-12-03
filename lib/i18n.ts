@@ -45,7 +45,7 @@ const en = {
   paintText:
     "Your collection of hand-painted perfume bottles, glass bottles and decorative keepsakes. Each piece is made to order, perfect for weddings, celebrations, and meaningful moments.",
   paintCta: "Ask about a custom piece",
-  paintAlt: "A hand-painted glass bottle with a swan and pink flowers",
+  paintAlt: "A hand-painted glass bottle with a swan and roses",
   priceListBtn: "View price list",
   priceListTitle: "Price list",
   priceFront: "Front of bottle design",
@@ -193,7 +193,7 @@ const th: Dict = {
   paintText:
     "คอลเลกชันขวดน้ำหอมเพ้นท์มือ ขวดแก้ว และของที่ระลึกตกแต่งบ้านของคุณ ทำตามสั่งทุกชิ้น เหมาะสำหรับงานแต่งงาน งานเฉลิมฉลอง และช่วงเวลาที่มีความหมาย",
   paintCta: "สอบถามงานสั่งทำ",
-  paintAlt: "ขวดแก้วเพ้นท์มือลายหงส์และดอกไม้สีชมพู",
+  paintAlt: "ขวดแก้วเพ้นท์มือลายหงส์และดอกกุหลาบ",
   priceListBtn: "ดูราคา",
   priceListTitle: "ราคา",
   priceFront: "ลวดลายด้านหน้าขวด",
