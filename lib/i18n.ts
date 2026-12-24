@@ -55,6 +55,7 @@ const en = {
 
   // Paint Me Pretty
   paintTitle: "Every little premium, delicate detail tells a story",
+  paintWorksTitle: "My works",
   paintText:
     "Your collection of hand-painted perfume bottles, glass bottles and decorative keepsakes. Each piece is made to order, perfect for weddings, celebrations, and meaningful moments.",
   paintCta: "Ask about a custom piece",
@@ -65,6 +66,17 @@ const en = {
   priceFull: "Full bottle design",
   priceFrom: "from",
   priceNote: "*The price depends on the size of the bottle",
+  liveCollabTitle: "Live Events & Collaborations",
+  liveCollabIntro: "We paint and write live, on your products, at brand openings and product promotions.",
+  liveCollabBtn: "Enquire about your event",
+  liveBlock1Title: "Live painting",
+  liveBlock1Text: "Hand-painted bottles and glassware, painted in front of your guests.",
+  liveBlock2Title: "Live calligraphy & engraving",
+  liveBlock2Text: "Names and messages written or engraved by hand on keepsakes and products.",
+  liveBlock3Title: "Good for",
+  liveBlock3Text: "Brand openings and product promotions.",
+  liveTogetherTitle: "Let's work together",
+  liveTogetherText: "Tell us the date, venue, number of guests and what you would like us to paint or write on.",
   liveEyebrow: "Live Event Artist",
   liveTitle: "Meaningful moments, turned into elegant keepsakes",
   liveText:
@@ -240,6 +252,7 @@ const th: Dict = {
   watchVideo: "ดูวิดีโอ",
 
   paintTitle: "ทุกรายละเอียดเล็กๆ อันประณีต ล้วนมีเรื่องราว",
+  paintWorksTitle: "ผลงานของฉัน",
   paintText:
     "คอลเลกชันขวดน้ำหอมเพ้นท์มือ ขวดแก้ว และของที่ระลึกตกแต่งบ้านของคุณ ทำตามสั่งทุกชิ้น เหมาะสำหรับงานแต่งงาน งานเฉลิมฉลอง และช่วงเวลาที่มีความหมาย",
   paintCta: "สอบถามงานสั่งทำ",
@@ -250,6 +263,17 @@ const th: Dict = {
   priceFull: "ลวดลายรอบขวด",
   priceFrom: "เริ่มต้น",
   priceNote: "*ราคาขึ้นอยู่กับขนาดของขวด",
+  liveCollabTitle: "ไลฟ์อีเวนต์และการร่วมงานกับแบรนด์",
+  liveCollabIntro: "เราวาดและเขียนสดบนสินค้าของคุณ ในงานเปิดตัวแบรนด์และงานโปรโมตสินค้า",
+  liveCollabBtn: "สอบถามงานอีเวนต์ของคุณ",
+  liveBlock1Title: "วาดภาพสด",
+  liveBlock1Text: "เพ้นท์ขวดและแก้วด้วยมือ ต่อหน้าแขกของคุณ",
+  liveBlock2Title: "เขียนคำอวยพรสดและแกะสลัก",
+  liveBlock2Text: "เขียนหรือสลักชื่อและข้อความด้วยลายมือลงบนของที่ระลึกและสินค้า",
+  liveBlock3Title: "เหมาะสำหรับ",
+  liveBlock3Text: "งานเปิดตัวแบรนด์และงานโปรโมตสินค้า",
+  liveTogetherTitle: "มาร่วมงานกันนะ",
+  liveTogetherText: "บอกวันที่ สถานที่ จำนวนแขก และสิ่งที่อยากให้เราวาดหรือเขียนลงไป",
   liveEyebrow: "ศิลปินสดในงานอีเวนต์",
   liveTitle: "เปลี่ยนช่วงเวลาที่มีความหมายให้เป็นของที่ระลึกอันงดงาม",
   liveText:

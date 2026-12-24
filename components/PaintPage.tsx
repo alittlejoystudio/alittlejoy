@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLang } from "@/lib/lang";
 import PriceListModal from "./PriceListModal";
 import VideoModal from "./VideoModal";
+import LiveGallery from "./LiveGallery";
 import ContactSection from "./ContactSection";
 
 export default function PaintPage() {
@@ -50,6 +51,26 @@ export default function PaintPage() {
               </button>
             </div>
             {showPrices && <PriceListModal onClose={() => setShowPrices(false)} />}
+          </div>
+        </div>
+      </section>
+
+      <section id="my-works" className="section">
+        <div className="container">
+          <div className="section-head">
+            <h2>{t("paintWorksTitle")}</h2>
+          </div>
+          {/* MY WORKS: the small boxes come from components/LiveGallery.tsx, the main video is public/live-event.mp4 */}
+          <div className="split-art live-art">
+            <LiveGallery />
+            <video
+              src="/live-event.mp4"
+              poster="/live-event.jpg"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={t("liveVideoAlt")}
+            />
           </div>
         </div>
       </section>

@@ -3,7 +3,6 @@
 import { useLang } from "@/lib/lang";
 import { siteConfig } from "@/lib/config";
 import { instagramUrl } from "@/lib/contact";
-import LiveGallery from "./LiveGallery";
 import ContactSection from "./ContactSection";
 
 export default function LiveEventsPage() {
@@ -13,22 +12,30 @@ export default function LiveEventsPage() {
 
   return (
     <>
-      <section id="live-event-artist" className="section">
-        <div className="container split live-split">
-          <div className="split-art live-art">
-            {/* VIDEO TO REPLACE (Live Event Artist section): public/live-event.mp4 with cover image public/live-event.jpg.
-                Keep the same file names to swap them without touching this code.
-                Portrait (vertical) video, about 720 px wide, under 5 MB. */}
-            <LiveGallery />
-            <video
-              src="/live-event.mp4"
-              poster="/live-event.jpg"
-              controls
-              playsInline
-              preload="metadata"
-              aria-label={t("liveVideoAlt")}
-            />
+      <section id="live-events-intro" className="section live-collab">
+        <div className="container">
+          <div className="live-collab-head">
+            <h1>{t("liveCollabTitle")}</h1>
+            <p>{t("liveCollabIntro")}</p>
+            {email && (
+              <a className="btn alt" href={`mailto:${email}`}>
+                {t("liveCollabBtn")}
+              </a>
+            )}
           </div>
+          <div className="live-collab-grid">
+            {(["1", "2", "3"] as const).map((n) => (
+              <div key={n}>
+                <h2>{t(`liveBlock${n}Title` as "liveBlock1Title")}</h2>
+                <p>{t(`liveBlock${n}Text` as "liveBlock1Text")}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="live-event-artist" className="section">
+        <div className="container narrow center live-text-only">
           <div className="split-text">
             <p className="eyebrow">{t("liveEyebrow")}</p>
             <h2>{t("liveTitle")}</h2>
@@ -116,6 +123,14 @@ export default function LiveEventsPage() {
               </>
             )}
           </div>
+        </div>
+      </section>
+
+      <section className="section live-together">
+        <div className="container narrow center">
+          <h2>{t("liveTogetherTitle")}</h2>
+          <p>{t("liveTogetherText")}</p>
+          {email && <a href={`mailto:${email}`}>{email}</a>}
         </div>
       </section>
 

@@ -19,7 +19,7 @@ export type BeadCanvas = {
 export const beadCanvases: BeadCanvas[] = [
   {
     slug: "dog-christmas-tree",
-    title: { en: "Dog & Christmas Tree", th: "น้องหมากับต้นคริสต์มาส" },
+    title: { en: "A Pawsome Christmas", th: "A Pawsome Christmas" },
     description: {
       en: "A miniature canvas stitched entirely in beads. Fine seed beads for the dog and sky, long glass bugle beads for the tree.",
       th: "ผ้าใบขนาดจิ๋วที่ปักด้วยลูกปัดทั้งชิ้น ใช้ลูกปัดเม็ดเล็กทำน้องหมาและท้องฟ้า และลูกปัดแก้วทรงยาวทำต้นไม้",
