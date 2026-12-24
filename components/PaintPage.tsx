@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLang } from "@/lib/lang";
 import PriceListModal from "./PriceListModal";
 import VideoModal from "./VideoModal";
-import LiveGallery from "./LiveGallery";
+import PaintGallery from "./PaintGallery";
 import ContactSection from "./ContactSection";
 
 export default function PaintPage() {
@@ -60,18 +60,7 @@ export default function PaintPage() {
           <div className="section-head">
             <h2>{t("paintWorksTitle")}</h2>
           </div>
-          {/* MY WORKS: the small boxes come from components/LiveGallery.tsx, the main video is public/live-event.mp4 */}
-          <div className="split-art live-art">
-            <LiveGallery />
-            <video
-              src="/live-event.mp4"
-              poster="/live-event.jpg"
-              controls
-              playsInline
-              preload="metadata"
-              aria-label={t("liveVideoAlt")}
-            />
-          </div>
+          <PaintGallery />
         </div>
       </section>
 

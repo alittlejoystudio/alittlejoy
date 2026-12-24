@@ -55,7 +55,7 @@ const en = {
 
   // Paint Me Pretty
   paintTitle: "Every little premium, delicate detail tells a story",
-  paintWorksTitle: "My works",
+  paintWorksTitle: "Painted by hand",
   paintText:
     "Your collection of hand-painted perfume bottles, glass bottles and decorative keepsakes. Each piece is made to order, perfect for weddings, celebrations, and meaningful moments.",
   paintCta: "Ask about a custom piece",
@@ -71,8 +71,8 @@ const en = {
   liveCollabBtn: "Enquire about your event",
   liveBlock1Title: "Live painting",
   liveBlock1Text: "Hand-painted bottles and glassware, painted in front of your guests.",
-  liveBlock2Title: "Live calligraphy & engraving",
-  liveBlock2Text: "Names and messages written or engraved by hand on keepsakes and products.",
+  liveBlock2Title: "Live calligraphy",
+  liveBlock2Text: "Names and messages written by hand on keepsakes and products.",
   liveBlock3Title: "Good for",
   liveBlock3Text: "Brand openings and product promotions.",
   liveTogetherTitle: "Let's work together",
@@ -252,7 +252,7 @@ const th: Dict = {
   watchVideo: "ดูวิดีโอ",
 
   paintTitle: "ทุกรายละเอียดเล็กๆ อันประณีต ล้วนมีเรื่องราว",
-  paintWorksTitle: "ผลงานของฉัน",
+  paintWorksTitle: "เพ้นท์ด้วยมือ",
   paintText:
     "คอลเลกชันขวดน้ำหอมเพ้นท์มือ ขวดแก้ว และของที่ระลึกตกแต่งบ้านของคุณ ทำตามสั่งทุกชิ้น เหมาะสำหรับงานแต่งงาน งานเฉลิมฉลอง และช่วงเวลาที่มีความหมาย",
   paintCta: "สอบถามงานสั่งทำ",
@@ -268,8 +268,8 @@ const th: Dict = {
   liveCollabBtn: "สอบถามงานอีเวนต์ของคุณ",
   liveBlock1Title: "วาดภาพสด",
   liveBlock1Text: "เพ้นท์ขวดและแก้วด้วยมือ ต่อหน้าแขกของคุณ",
-  liveBlock2Title: "เขียนคำอวยพรสดและแกะสลัก",
-  liveBlock2Text: "เขียนหรือสลักชื่อและข้อความด้วยลายมือลงบนของที่ระลึกและสินค้า",
+  liveBlock2Title: "เขียนคำอวยพรสด",
+  liveBlock2Text: "เขียนชื่อและข้อความด้วยลายมือลงบนของที่ระลึกและสินค้า",
   liveBlock3Title: "เหมาะสำหรับ",
   liveBlock3Text: "งานเปิดตัวแบรนด์และงานโปรโมตสินค้า",
   liveTogetherTitle: "มาร่วมงานกันนะ",

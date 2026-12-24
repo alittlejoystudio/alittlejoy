@@ -34,43 +34,6 @@ export default function LiveEventsPage() {
         </div>
       </section>
 
-      <section id="live-event-artist" className="section">
-        <div className="container narrow center live-text-only">
-          <div className="split-text">
-            <p className="eyebrow">{t("liveEyebrow")}</p>
-            <h2>{t("liveTitle")}</h2>
-            <ul className="tag-row">
-              {(["liveTag2", "liveTag1"] as const).map((k) => (
-                <li key={k}>{t(k)}</li>
-              ))}
-              <li className="tag-break" aria-hidden="true" />
-              {(["liveTag3", "liveTag4"] as const).map((k) => (
-                <li key={k}>{t(k)}</li>
-              ))}
-            </ul>
-            <p className="lead">{t("liveText")}</p>
-            <p className="live-brand">{t("liveBrand")}</p>
-            {hasContact && (
-              <>
-                <p className="price-ask">{t("liveCta")}</p>
-                <div className="btn-row">
-                  {instagram && (
-                    <a className="btn" href={instagramUrl(instagram)} target="_blank" rel="noopener noreferrer">
-                      {t("contactInstagram")}
-                    </a>
-                  )}
-                  {email && (
-                    <a className="btn alt" href={`mailto:${email}`}>
-                      {t("contactEmail")}
-                    </a>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
-
       <section id="bouquet-booth" className="section tint-blush">
         <div className="container split split-reverse">
           <div className="split-art">

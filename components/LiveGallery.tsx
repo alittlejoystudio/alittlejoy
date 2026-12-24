@@ -22,7 +22,7 @@ const items: Item[] = [
   { type: "video", src: "/live-event-4.mp4", poster: "/live-event-4.jpg" },
 ];
 
-function PhotoModal({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+export function PhotoModal({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
   const { t } = useLang();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
