@@ -1610,6 +1610,7 @@ p {
 /* Bead Canvas (clean pages) */
 .canvas-page {
   padding: 64px 0 96px;
+  background: #fff; /* white, so the product photos (shot on white) blend in */
 }
 
 .canvas-head {
