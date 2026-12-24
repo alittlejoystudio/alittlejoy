@@ -6,6 +6,19 @@ const en = {
   navBeadGarden: "Little Bead Garden",
   navPaintMePretty: "Paint Me Pretty",
   navCraftingClub: "The Crafting Club",
+  navBeadCanvas: "Bead Canvas",
+  navLiveEvents: "Live Events",
+  canvasTitle: "Bead Canvas",
+  canvasSub: "Little beads, little works of art.",
+  canvasBack: "All Bead Canvas",
+  canvasSize: "Size",
+  canvasMaterials: "Materials",
+  canvasMade: "Made",
+  canvasMadeVal: "By hand, one of a kind",
+  canvasShipping: "Shipping",
+  canvasShippingVal: "Worldwide, tracked",
+  canvasPrice: "Price",
+  canvasAsk: "Interested in this piece? Message us to order.",
   cart: "Cart",
   language: "Language",
 
@@ -82,6 +95,18 @@ const en = {
   emailMe: "Email",
   emailCopied: "Email copied!",
 
+  // Worldwide shipping
+  shipTitle: "Worldwide Shipping",
+  shipThanks: "Thank you for supporting A Little Joy Studio ♡",
+  shipIntro: "Your handmade order will be carefully prepared and packed with love.",
+  shipInfoTitle: "Order Information",
+  shipItem1: "Production time: 1–3 business days (for beaded bouquet)",
+  shipItem2: "Shipping: International tracked shipping",
+  shipItem3: "Tracking details will be shared once your order has been dispatched.",
+  shipDuties:
+    "Please note that any customs duties or import taxes imposed by the destination country are the responsibility of the buyer.",
+  shipClosing: "Thank you for choosing handmade!",
+
   // Crafting Club
   craftTitle: "Make something lovely with your own hands",
   craftText: "Craft kits and workshops from A Little Joy Studio.",
@@ -154,10 +179,35 @@ const en = {
 export type Dict = Record<keyof typeof en, string>;
 
 const th: Dict = {
+  // Worldwide shipping
+  shipTitle: "จัดส่งทั่วโลก",
+  shipThanks: "ขอบคุณที่สนับสนุน A Little Joy Studio ♡",
+  shipIntro: "ออเดอร์งานทำมือของคุณจะถูกเตรียมและแพ็กอย่างพิถีพิถันด้วยความรัก",
+  shipInfoTitle: "ข้อมูลการสั่งซื้อ",
+  shipItem1: "ระยะเวลาผลิต: 1–3 วันทำการ (สำหรับช่อดอกไม้ลูกปัด)",
+  shipItem2: "การจัดส่ง: ระบบจัดส่งระหว่างประเทศพร้อมเลขติดตามพัสดุ",
+  shipItem3: "เราจะแจ้งเลขติดตามพัสดุให้เมื่อจัดส่งสินค้าแล้ว",
+  shipDuties:
+    "หมายเหตุ: ค่าภาษีศุลกากรหรือภาษีนำเข้าที่ประเทศปลายทางเรียกเก็บ ผู้ซื้อเป็นผู้รับผิดชอบ",
+  shipClosing: "ขอบคุณที่เลือกงานทำมือ!",
+
   tagline: "ของเล็กๆ ที่ทำด้วยใจ",
   navBeadGarden: "Little Bead Garden",
   navPaintMePretty: "Paint Me Pretty",
   navCraftingClub: "The Crafting Club",
+  navBeadCanvas: "ผ้าใบลูกปัด",
+  navLiveEvents: "ศิลปินสดในงานอีเวนต์",
+  canvasTitle: "ผ้าใบลูกปัด",
+  canvasSub: "ลูกปัดเล็กๆ งานศิลปะชิ้นน้อย",
+  canvasBack: "ผ้าใบลูกปัดทั้งหมด",
+  canvasSize: "ขนาด",
+  canvasMaterials: "วัสดุ",
+  canvasMade: "การทำ",
+  canvasMadeVal: "ทำด้วยมือ ชิ้นเดียวในโลก",
+  canvasShipping: "การจัดส่ง",
+  canvasShippingVal: "จัดส่งทั่วโลก พร้อมเลขติดตามพัสดุ",
+  canvasPrice: "ราคา",
+  canvasAsk: "สนใจชิ้นนี้? ส่งข้อความหาเราเพื่อสั่งซื้อได้เลย",
   cart: "ตะกร้า",
   language: "ภาษา",
 

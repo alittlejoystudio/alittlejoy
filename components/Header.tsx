@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLang } from "@/lib/lang";
 import { useCart } from "@/lib/cart";
 import { siteConfig } from "@/lib/config";
@@ -8,6 +9,13 @@ import { siteConfig } from "@/lib/config";
 export default function Header() {
   const { lang, setLang, t } = useLang();
   const { count, setOpen } = useCart();
+  const pathname = usePathname();
+  const tabs = [
+    { href: "/", label: t("navBeadCanvas"), match: (p: string) => p === "/" || p.startsWith("/bead-canvas") },
+    { href: "/bead-garden", label: t("navBeadGarden"), match: (p: string) => p.startsWith("/bead-garden") },
+    { href: "/paint-me-pretty", label: t("navPaintMePretty"), match: (p: string) => p.startsWith("/paint-me-pretty") },
+    { href: "/live-events", label: t("navLiveEvents"), match: (p: string) => p.startsWith("/live-events") },
+  ];
 
   return (
     <header className="site-header">
@@ -15,12 +23,6 @@ export default function Header() {
         <Link href="/" className="logo" aria-label="A Little Joy Studio">
           A Little Joy <span>Studio</span>
         </Link>
-
-        <nav className="nav" aria-label="Main">
-          <Link href="/#bead-garden">{t("navBeadGarden")}</Link>
-          <Link href="/#paint-me-pretty">{t("navPaintMePretty")}</Link>
-          <Link href="/#crafting-club">{t("navCraftingClub")}</Link>
-        </nav>
 
         <div className="header-actions">
           {siteConfig.showLanguageSwitch && (
@@ -48,6 +50,18 @@ export default function Header() {
           </button>
         </div>
       </div>
+      <nav className="nav container" aria-label="Main">
+        {tabs.map((tab) => (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            className={tab.match(pathname) ? "on" : ""}
+            aria-current={tab.match(pathname) ? "page" : undefined}
+          >
+            {tab.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

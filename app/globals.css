@@ -242,6 +242,7 @@ p {
 .header-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 18px;
   min-height: 70px;
   flex-wrap: wrap;
@@ -266,18 +267,31 @@ p {
 
 .nav {
   display: flex;
-  gap: 22px;
-  margin-left: auto;
-  font-weight: 700;
-  font-size: 0.95rem;
+  justify-content: center;
+  gap: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .nav a {
+  padding: 13px 0 11px;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav a:hover {
-  color: var(--rose-dark);
+  color: var(--ink);
+}
+
+.nav a.on {
+  color: var(--ink);
+  border-bottom-color: var(--rose);
 }
 
 .header-actions {
@@ -290,14 +304,10 @@ p {
     justify-content: space-between;
   }
   .nav {
-    order: 3;
-    width: 100%;
-    margin-left: 0;
-    gap: 16px;
+    justify-content: flex-start;
+    gap: 26px;
     overflow-x: auto;
-    white-space: nowrap;
-    padding-bottom: 4px;
-    font-size: 0.88rem;
+    font-size: 0.76rem;
   }
 }
 
@@ -1545,4 +1555,206 @@ p {
   object-fit: contain;
   border-radius: 18px;
   background: var(--ivory);
+}
+
+/* Worldwide shipping */
+.ship-card {
+  margin: 24px auto 0;
+  padding: 26px 30px;
+  max-width: 560px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.ship-card h3 {
+  margin: 0 0 12px;
+}
+
+.ship-card ul {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+
+.ship-card li {
+  margin-bottom: 6px;
+}
+
+.ship-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.ship-closing {
+  margin-top: 22px;
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  color: var(--mocha);
+}
+
+/* Footer links */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+}
+
+/* Bead Canvas (clean pages) */
+.canvas-page {
+  padding: 64px 0 96px;
+}
+
+.canvas-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.canvas-head h1 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 2.8rem);
+  margin: 0 0 8px;
+}
+
+.canvas-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.canvas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+  justify-content: center;
+  gap: 40px 32px;
+}
+
+.canvas-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.canvas-tile img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.canvas-cap {
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.canvas-tile:hover .canvas-cap {
+  color: var(--rose);
+}
+
+.canvas-back {
+  display: inline-block;
+  margin-bottom: 40px;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.canvas-back:hover {
+  color: var(--ink);
+}
+
+.canvas-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 64px;
+  align-items: start;
+}
+
+.canvas-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.canvas-main {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.canvas-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.canvas-thumbs button {
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.canvas-thumbs button.on {
+  border-color: var(--rose);
+}
+
+.canvas-thumbs img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.canvas-info h1 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.canvas-price {
+  margin: 0 0 20px;
+  font-size: 1.15rem;
+}
+
+.canvas-desc {
+  max-width: 44ch;
+  margin: 0 0 28px;
+  color: #4d4a43;
+}
+
+.canvas-facts {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  row-gap: 12px;
+  margin: 0 0 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.canvas-facts dt {
+  color: var(--muted);
+}
+
+.canvas-facts dd {
+  margin: 0;
+}
+
+.canvas-ask {
+  margin: 0 0 14px;
+  color: var(--muted);
 }
