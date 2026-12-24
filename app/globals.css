@@ -1986,3 +1986,12 @@ p {
 .canvas-bullets li {
   margin-bottom: 6px;
 }
+
+.garden-ship-note {
+  margin: 28px auto 0;
+  max-width: 560px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}

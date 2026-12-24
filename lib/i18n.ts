@@ -125,6 +125,8 @@ const en = {
   shipItem2: "Shipping: International tracked shipping",
   shipItem3: "Tracking details will be shared once your order has been dispatched.",
   shipItemPay: "Payment: International orders are accepted, with payment by PayPal.",
+  shipItemCost: "International shipping cost: about $60 USD (estimated). Please check with the seller for the exact price.",
+  shipNoteGarden: "International shipping is about $60 USD (estimated). Please check with the seller for the exact price.",
   shipDuties:
     "Please note that any customs duties or import taxes imposed by the destination country are the responsibility of the buyer.",
   shipClosing: "Thank you for choosing handmade!",
@@ -210,6 +212,8 @@ const th: Dict = {
   shipItem2: "การจัดส่ง: ระบบจัดส่งระหว่างประเทศพร้อมเลขติดตามพัสดุ",
   shipItem3: "เราจะแจ้งเลขติดตามพัสดุให้เมื่อจัดส่งสินค้าแล้ว",
   shipItemPay: "การชำระเงิน: รับออเดอร์จากต่างประเทศ ชำระเงินผ่าน PayPal",
+  shipItemCost: "ค่าจัดส่งระหว่างประเทศ: ประมาณ 60 ดอลลาร์สหรัฐ (ราคาโดยประมาณ) กรุณาสอบถามผู้ขายเพื่อทราบราคาที่แน่นอน",
+  shipNoteGarden: "ค่าจัดส่งระหว่างประเทศประมาณ 60 ดอลลาร์สหรัฐ (ราคาโดยประมาณ) กรุณาสอบถามผู้ขายเพื่อทราบราคาที่แน่นอน",
   shipDuties:
     "หมายเหตุ: ค่าภาษีศุลกากรหรือภาษีนำเข้าที่ประเทศปลายทางเรียกเก็บ ผู้ซื้อเป็นผู้รับผิดชอบ",
   shipClosing: "ขอบคุณที่เลือกงานทำมือ!",

@@ -48,7 +48,7 @@ export default function ProductCard({ product }: { product: Product }) {
       )}
       <h3>{name}</h3>
       <div className="product-foot">
-        <p className="price">{money(product.price)}</p>
+        <p className="price">{money(product.price, product.usd)}</p>
         <div className="qty stem-qty" role="group" aria-label={name}>
           <button type="button" onClick={lessOne} aria-label={t("decrease")} disabled={inCart === 0}>
             −

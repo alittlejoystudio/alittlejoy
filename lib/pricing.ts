@@ -4,9 +4,9 @@ import { siteConfig } from "./config";
 // ADD-ONS: each bouquet costs its base price (ribbon included). Customers can tick these in the cart.
 // Change the prices here and they update everywhere (cart, checkout, order emails).
 export const ADDONS = [
-  { id: "magnet", price: 0, name: { en: "Magnet", th: "แม่เหล็ก" } },
-  { id: "keychain", price: 5, name: { en: "Key chain", th: "พวงกุญแจ" } },
-  { id: "vase", price: 10, name: { en: "Vase", th: "แจกัน" } },
+  { id: "magnet", price: 0, usd: 0, name: { en: "Magnet", th: "แม่เหล็ก" } },
+  { id: "keychain", price: 10, usd: 0.5, name: { en: "Key chain", th: "พวงกุญแจ" } },
+  { id: "vase", price: 10, usd: 0.5, name: { en: "Vase", th: "แจกัน" } },
 ] as const;
 
 export type AddonId = (typeof ADDONS)[number]["id"];

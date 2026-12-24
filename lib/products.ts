@@ -4,6 +4,7 @@ export type Product = {
   id: string;
   name: Localized;
   price: number; // Thai baht
+  usd?: number; // US dollars, shown in brackets after the baht price
   image: string;
   video?: string; // optional: shows a "Watch video" button on the card
   soldOut?: boolean; // add  soldOut: true,  to show "Sold out" and stop customers adding it
@@ -22,7 +23,8 @@ export const products: Product[] = [
       en: "Hydrangea Bouquet - Blue",
       th: "ช่อไฮเดรนเยีย - สีน้ำเงิน",
     },
-    price: 59,
+    price: 89,
+    usd: 3,
     image: "/products/hydrangea-blue.jpg",
     video: "/products/hydrangea-blue.mp4",
   },
@@ -32,7 +34,8 @@ export const products: Product[] = [
       en: "Rose Bouquet - White",
       th: "ช่อกุหลาบ - สีขาว",
     },
-    price: 59,
+    price: 89,
+    usd: 3,
     image: "/products/rose-white.jpg",
     video: "/products/rose-white.mp4",
   },
@@ -42,7 +45,8 @@ export const products: Product[] = [
       en: "Tulip Bouquet - Purple",
       th: "ช่อทิวลิป - สีม่วง",
     },
-    price: 59,
+    price: 89,
+    usd: 3,
     image: "/products/tulip-purple.jpg",
     video: "/products/tulip-purple.mp4",
   },
@@ -52,7 +56,8 @@ export const products: Product[] = [
       en: "Sakura Bouquet - Yellow",
       th: "ช่อซากุระ - สีเหลือง",
     },
-    price: 59,
+    price: 89,
+    usd: 3,
     image: "/products/sakura-yellow.jpg",
     video: "/products/sakura-yellow.mp4",
   },
@@ -62,7 +67,8 @@ export const products: Product[] = [
       en: "Tulip Bouquet - Pink",
       th: "ช่อทิวลิป - สีชมพู",
     },
-    price: 59,
+    price: 89,
+    usd: 3,
     image: "/products/tulip-pink.jpg",
     video: "/products/tulip-pink.mp4",
   },
@@ -73,11 +79,13 @@ export const products: Product[] = [
 // INCLUDED_FILLER filler flowers, then EXTRA_MAIN / EXTRA_FILLER baht for each stem beyond that.
 // Change the numbers below and they update everywhere (page, cart, checkout, order emails).
 export const BOUQUET = {
-  basePrice: 59,
+  basePrice: 89,
+  basePriceUsd: 3,
   includedMain: 4,
   includedFiller: 4,
-  extraMain: 7,
-  extraFiller: 5,
+  extraMain: 10,
+  extraFiller: 10,
+  extraUsd: 0.5, // US dollars for each extra stem (main or filler)
   maxPerStem: 20,
 } as const;
 

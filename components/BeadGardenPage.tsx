@@ -61,6 +61,7 @@ export default function BeadGardenPage() {
 
           {/* BUILD YOUR OWN BOUQUET (shop by stem): stems and prices live in lib/products.ts */}
           <BouquetBuilder />
+          <p className="garden-ship-note">{t("shipNoteGarden")}</p>
         </div>
       </section>
 

@@ -88,7 +88,7 @@ export default function CartDrawer() {
                               onChange={(e) => setAddon(uid, a.id, e.target.checked)}
                             />
                             <span className="addon-name">{pick(a.name, lang)}</span>
-                            <span className="addon-price">{a.price === 0 ? t("free") : `+${money(a.price)}`}</span>
+                            <span className="addon-price">{a.price === 0 ? t("free") : `+${money(a.price, a.usd)}`}</span>
                           </label>
                         ))}
                       </fieldset>

@@ -98,7 +98,7 @@ export default function BouquetBuilder() {
           <p>
             <span className={used > max ? "over" : ""}>{t("includedCount", { n: Math.min(used, max), max })}</span>
             {" · "}
-            {t("extraEach", { price: money(extra) })}
+            {t("extraEach", { price: money(extra, BOUQUET.extraUsd) })}
           </p>
         </div>
         <Row count={list.length}>
@@ -150,7 +150,7 @@ export default function BouquetBuilder() {
         <h3>{t("stemTitle")}</h3>
         <p>
           {t("stemSub", {
-            base: money(BOUQUET.basePrice),
+            base: money(BOUQUET.basePrice, BOUQUET.basePriceUsd),
             main: BOUQUET.includedMain,
             filler: BOUQUET.includedFiller,
           })}
@@ -166,25 +166,25 @@ export default function BouquetBuilder() {
         <h4>{t("yourBouquet")}</h4>
         <div className="row">
           <span>{t("basePriceRow", { main: BOUQUET.includedMain, filler: BOUQUET.includedFiller })}</span>
-          <span>{money(BOUQUET.basePrice)}</span>
+          <span>{money(BOUQUET.basePrice, BOUQUET.basePriceUsd)}</span>
         </div>
         {price.extraMain > 0 && (
           <div className="row">
             <span>{t("extraMainRow", { n: price.extraMain })}</span>
-            <span>+{money(price.extraMain * BOUQUET.extraMain)}</span>
+            <span>+{money(price.extraMain * BOUQUET.extraMain, price.extraMain * BOUQUET.extraUsd)}</span>
           </div>
         )}
         {price.extraFiller > 0 && (
           <div className="row">
             <span>{t("extraFillerRow", { n: price.extraFiller })}</span>
-            <span>+{money(price.extraFiller * BOUQUET.extraFiller)}</span>
+            <span>+{money(price.extraFiller * BOUQUET.extraFiller, price.extraFiller * BOUQUET.extraUsd)}</span>
           </div>
         )}
         <div className="row total">
           <span>
             {price.main} {t("mainTitle").toLowerCase()} · {price.filler} {t("fillerTitle").toLowerCase()}
           </span>
-          <span>{money(price.total)}</span>
+          <span>{money(price.total, BOUQUET.basePriceUsd + (price.extraMain + price.extraFiller) * BOUQUET.extraUsd)}</span>
         </div>
         <fieldset className="ribbon-pick">
           <legend>
