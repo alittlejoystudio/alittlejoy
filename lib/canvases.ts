@@ -50,6 +50,7 @@ export const beadCanvases: BeadCanvas[] = [
     },
     images: [
       "/bead-canvas/dog-christmas-tree-1.jpg",
+      "/bead-canvas/dog-christmas-tree-5.jpg",
       "/bead-canvas/dog-christmas-tree-2.jpg",
       "/bead-canvas/dog-christmas-tree-3.jpg",
       "/bead-canvas/dog-christmas-tree-4.jpg",
@@ -58,6 +59,10 @@ export const beadCanvases: BeadCanvas[] = [
       {
         en: "A small square beaded canvas of a cream dog with brown ears and a red collar, sniffing a red bauble on a green bugle-bead Christmas tree against a purple sky",
         th: "ผ้าใบลูกปัดสี่เหลี่ยมจัตุรัสขนาดเล็ก ลายน้องหมาสีครีมใส่ปลอกคอสีแดงกำลังดมลูกบอลสีแดงบนต้นคริสต์มาสสีเขียว ท้องฟ้าสีม่วง",
+      },
+      {
+        en: "The beaded canvas seen from an angle, showing its depth and the painted edges",
+        th: "ผ้าใบลูกปัดมองจากมุมเอียง เห็นความหนาและขอบที่ทาสี",
       },
       { en: "Close-up of the dog's head in seed beads", th: "ภาพใกล้ของหัวน้องหมาที่ปักด้วยลูกปัดเม็ดเล็ก" },
       { en: "Close-up of green bugle beads and baubles on the tree", th: "ภาพใกล้ของลูกปัดแก้วทรงยาวสีเขียวและลูกบอลบนต้นไม้" },
