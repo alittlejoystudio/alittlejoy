@@ -1740,15 +1740,32 @@ p {
 
 .canvas-thumbs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 12px;
 }
 
 .canvas-thumbs button {
+  position: relative;
   padding: 0;
   border: 1px solid transparent;
   background: none;
   cursor: pointer;
+}
+
+.canvas-main:is(video) {
+  object-fit: contain;
+  background: #000;
+}
+
+.canvas-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 18px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
 }
 
 .canvas-thumbs button.on {

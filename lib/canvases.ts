@@ -13,6 +13,7 @@ export type BeadCanvas = {
   status?: "available" | "sold"; // shows the tag on the photo. Leave out = available.
   images: string[]; // the first picture is the cover shown in the grid
   imageAlts: Localized[];
+  videos?: { src: string; poster: string; alt: Localized }[]; // shown after the photos in the gallery
 };
 
 // BEAD CANVAS PIECES: each entry below is one tile in the Bead Canvas grid and one product page.
@@ -67,6 +68,18 @@ export const beadCanvases: BeadCanvas[] = [
       { en: "Close-up of the dog's head in seed beads", th: "ภาพใกล้ของหัวน้องหมาที่ปักด้วยลูกปัดเม็ดเล็ก" },
       { en: "Close-up of green bugle beads and baubles on the tree", th: "ภาพใกล้ของลูกปัดแก้วทรงยาวสีเขียวและลูกบอลบนต้นไม้" },
       { en: "The beaded canvas held in a hand for scale", th: "ผ้าใบลูกปัดที่ถือไว้ในมือเพื่อให้เห็นขนาด" },
+    ],
+    videos: [
+      {
+        src: "/bead-canvas/dog-christmas-tree-video-1.mp4",
+        poster: "/bead-canvas/dog-christmas-tree-video-1.jpg",
+        alt: { en: "Video: a close look at the beadwork", th: "วิดีโอ: ภาพใกล้ของงานลูกปัด" },
+      },
+      {
+        src: "/bead-canvas/dog-christmas-tree-video-2.mp4",
+        poster: "/bead-canvas/dog-christmas-tree-video-2.jpg",
+        alt: { en: "Video: the beaded canvas turning in the light", th: "วิดีโอ: ผ้าใบลูกปัดหมุนรับแสง" },
+      },
     ],
   },
 ];

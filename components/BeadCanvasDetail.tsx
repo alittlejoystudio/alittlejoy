@@ -12,6 +12,11 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
   const [active, setActive] = useState(0);
   const { email, instagram } = siteConfig.contact;
   const title = pick(canvas.title, lang);
+  const items = [
+    ...canvas.images.map((src, i) => ({ kind: "image" as const, src, thumb: src, alt: canvas.imageAlts[i] })),
+    ...(canvas.videos ?? []).map((v) => ({ kind: "video" as const, src: v.src, thumb: v.poster, alt: v.alt })),
+  ];
+  const current = items[active];
 
   return (
     <section className="section canvas-page">
@@ -21,21 +26,35 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
         </Link>
         <div className="canvas-detail">
           <div className="canvas-gallery">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="canvas-main" src={canvas.images[active]} alt={pick(canvas.imageAlts[active], lang)} />
-            {canvas.images.length > 1 && (
+            {current.kind === "video" ? (
+              <video
+                key={current.src}
+                className="canvas-main"
+                src={current.src}
+                poster={current.thumb}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={pick(current.alt, lang)}
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="canvas-main" src={current.src} alt={pick(current.alt, lang)} />
+            )}
+            {items.length > 1 && (
               <div className="canvas-thumbs">
-                {canvas.images.map((src, idx) => (
+                {items.map((item, idx) => (
                   <button
-                    key={src}
+                    key={item.src}
                     type="button"
                     className={idx === active ? "on" : ""}
                     onClick={() => setActive(idx)}
-                    aria-label={pick(canvas.imageAlts[idx], lang)}
+                    aria-label={pick(item.alt, lang)}
                     aria-current={idx === active}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt="" loading="lazy" />
+                    <img src={item.thumb} alt="" loading="lazy" />
+                    {item.kind === "video" && <span className="canvas-play" aria-hidden="true">▶</span>}
                   </button>
                 ))}
               </div>
