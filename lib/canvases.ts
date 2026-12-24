@@ -6,7 +6,8 @@ export type BeadCanvas = {
   description: Localized; // separate paragraphs with a blank line
   materials: Localized;
   technique: Localized;
-  variation: Localized; // small print under the product details
+  features: Localized[]; // bullet points under the product details
+  variation: Localized; // last bullet point
   note: Localized; // text under "A Little Note"
   size?: string; // e.g. "10 x 10 cm". Leave out to hide the Size row.
   price?: number; // US dollars, shown as $250. Leave out to hide the price.
@@ -39,6 +40,11 @@ export const beadCanvases: BeadCanvas[] = [
       th: "งานลูกปัดทำมือ จัดวางทีละเม็ดทีละชิ้น",
     },
     size: "10 cm x 10 cm x 1.3 cm",
+    features: [
+      { en: "Coated with resin for protection", th: "เคลือบเรซินเพื่อปกป้องชิ้นงาน" },
+      { en: "Signed and titled on back", th: "ลงชื่อและชื่อผลงานไว้ด้านหลัง" },
+      { en: "Hanger included at the back", th: "มีที่แขวนติดมาด้านหลัง" },
+    ],
     variation: {
       en: "Each piece is carefully handmade, so slight variations may occur.",
       th: "แต่ละชิ้นทำด้วยมืออย่างพิถีพิถัน จึงอาจมีความแตกต่างเล็กน้อยได้",

@@ -84,7 +84,11 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
               <dt>{t("canvasPayment")}</dt>
               <dd>{t("canvasPaymentVal")}</dd>
             </dl>
-            <p className="canvas-small">{pick(canvas.variation, lang)}</p>
+            <ul className="canvas-bullets">
+              {[...canvas.features, canvas.variation].map((f) => (
+                <li key={f.en}>{pick(f, lang)}</li>
+              ))}
+            </ul>
             <p className="canvas-ask">{t("canvasAsk")}</p>
             <div className="btn-row">
               {instagram && (
