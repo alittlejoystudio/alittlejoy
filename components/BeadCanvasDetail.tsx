@@ -25,27 +25,19 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
             <img className="canvas-main" src={canvas.images[active]} alt={pick(canvas.imageAlts[active], lang)} />
             {canvas.images.length > 1 && (
               <div className="canvas-thumbs">
-                {canvas.images.slice(1).map((src, i) => {
-                  const idx = i + 1;
-                  return (
-                    <button
-                      key={src}
-                      type="button"
-                      className={idx === active ? "on" : ""}
-                      onClick={() => setActive(idx)}
-                      aria-label={pick(canvas.imageAlts[idx], lang)}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={src} alt="" loading="lazy" />
-                    </button>
-                  );
-                })}
-                {active !== 0 && (
-                  <button type="button" onClick={() => setActive(0)} aria-label={pick(canvas.imageAlts[0], lang)}>
+                {canvas.images.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    className={idx === active ? "on" : ""}
+                    onClick={() => setActive(idx)}
+                    aria-label={pick(canvas.imageAlts[idx], lang)}
+                    aria-current={idx === active}
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={canvas.images[0]} alt="" loading="lazy" />
+                    <img src={src} alt="" loading="lazy" />
                   </button>
-                )}
+                ))}
               </div>
             )}
           </div>
@@ -85,7 +77,7 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
               <dd>{t("canvasPaymentVal")}</dd>
             </dl>
             <ul className="canvas-bullets">
-              {[...canvas.features, canvas.variation].map((f) => (
+              {canvas.features.map((f) => (
                 <li key={f.en}>{pick(f, lang)}</li>
               ))}
             </ul>
@@ -102,8 +94,7 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
                 </a>
               )}
             </div>
-            <h2 className="canvas-sub">{t("canvasNoteTitle")}</h2>
-            <p className="canvas-small">{pick(canvas.note, lang)}</p>
+            <p className="canvas-small canvas-note">{pick(canvas.note, lang)}</p>
             <p className="canvas-signoff">{t("canvasSignoff")}</p>
           </div>
         </div>
