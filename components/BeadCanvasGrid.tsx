@@ -17,8 +17,14 @@ export default function BeadCanvasGrid() {
           {beadCanvases.map((c) => (
             <Link key={c.slug} href={`/bead-canvas/${c.slug}`} className="canvas-tile">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.images[0]} alt={pick(c.imageAlts[0], lang)} loading="lazy" />
+              <span className="canvas-photo">
+                <img src={c.images[0]} alt={pick(c.imageAlts[0], lang)} loading="lazy" />
+                <span className={`canvas-tag ${c.status === "sold" ? "sold" : ""}`}>
+                  {c.status === "sold" ? t("canvasSold") : t("canvasAvailable")}
+                </span>
+              </span>
               <span className="canvas-cap">{pick(c.title, lang)}</span>
+              {c.price !== undefined && <span className="canvas-tile-price">${c.price}</span>}
             </Link>
           ))}
         </div>

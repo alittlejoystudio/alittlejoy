@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useLang, pick } from "@/lib/lang";
 import { siteConfig } from "@/lib/config";
-import { money } from "@/lib/format";
 import { instagramUrl } from "@/lib/contact";
 import type { BeadCanvas } from "@/lib/canvases";
 
@@ -53,24 +52,37 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
 
           <div className="canvas-info">
             <h1>{title}</h1>
-            {canvas.price !== undefined && <p className="canvas-price">{money(canvas.price)}</p>}
-            <p className="canvas-desc">{pick(canvas.description, lang)}</p>
+            {canvas.price !== undefined && <p className="canvas-price">${canvas.price}</p>}
+            <p className={`canvas-status ${canvas.status === "sold" ? "sold" : ""}`}>
+              {canvas.status === "sold" ? t("canvasSold") : t("canvasAvailable")}
+            </p>
+            <div className="canvas-desc">
+              {pick(canvas.description, lang)
+                .split("\n\n")
+                .map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+            </div>
+            <h2 className="canvas-sub">{t("canvasDetailsTitle")}</h2>
             <dl className="canvas-facts">
+              <dt>{t("canvasCollection")}</dt>
+              <dd>{t("navBeadCanvas")}</dd>
+              <dt>{t("canvasMaterials")}</dt>
+              <dd>{pick(canvas.materials, lang)}</dd>
+              <dt>{t("canvasTechnique")}</dt>
+              <dd>{pick(canvas.technique, lang)}</dd>
               {canvas.size && (
                 <>
                   <dt>{t("canvasSize")}</dt>
                   <dd>{canvas.size}</dd>
                 </>
               )}
-              <dt>{t("canvasMaterials")}</dt>
-              <dd>{pick(canvas.materials, lang)}</dd>
-              <dt>{t("canvasMade")}</dt>
-              <dd>{t("canvasMadeVal")}</dd>
               <dt>{t("canvasShipping")}</dt>
               <dd>
                 <Link href="/shipping">{t("canvasShippingVal")}</Link>
               </dd>
             </dl>
+            <p className="canvas-small">{pick(canvas.variation, lang)}</p>
             <p className="canvas-ask">{t("canvasAsk")}</p>
             <div className="btn-row">
               {instagram && (
@@ -84,6 +96,9 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
                 </a>
               )}
             </div>
+            <h2 className="canvas-sub">{t("canvasNoteTitle")}</h2>
+            <p className="canvas-small">{pick(canvas.note, lang)}</p>
+            <p className="canvas-signoff">{t("canvasSignoff")}</p>
           </div>
         </div>
       </div>

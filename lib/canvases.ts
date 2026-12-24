@@ -3,10 +3,14 @@ import type { Localized } from "./products";
 export type BeadCanvas = {
   slug: string;
   title: Localized;
-  description: Localized;
+  description: Localized; // separate paragraphs with a blank line
   materials: Localized;
+  technique: Localized;
+  variation: Localized; // small print under the product details
+  note: Localized; // text under "A Little Note"
   size?: string; // e.g. "10 x 10 cm". Leave out to hide the Size row.
-  price?: number; // Thai baht. Leave out to hide the Price row.
+  price?: number; // US dollars, shown as $250. Leave out to hide the price.
+  status?: "available" | "sold"; // shows the tag on the photo. Leave out = available.
   images: string[]; // the first picture is the cover shown in the grid
   imageAlts: Localized[];
 };
@@ -15,18 +19,33 @@ export type BeadCanvas = {
 //   - Put the photos in public/bead-canvas/ (square, about 1000 x 1000 px, JPG, under 300 KB).
 //   - The first photo in `images` is the cover in the grid.
 //   - To add a piece: copy an entry, change slug, title, description, photos.
-//   - `size` and `price` are optional: add them when you want them shown.
+//   - `size`, `price` (US dollars) and `status` ("available" or "sold") are optional.
 export const beadCanvases: BeadCanvas[] = [
   {
     slug: "dog-christmas-tree",
     title: { en: "A Pawsome Christmas", th: "A Pawsome Christmas" },
     description: {
-      en: "A miniature canvas stitched entirely in beads. Fine seed beads for the dog and sky, long glass bugle beads for the tree.",
-      th: "ผ้าใบขนาดจิ๋วที่ปักด้วยลูกปัดทั้งชิ้น ใช้ลูกปัดเม็ดเล็กทำน้องหมาและท้องฟ้า และลูกปัดแก้วทรงยาวทำต้นไม้",
+      en: "Meet our curious little friend, taking a closer look at the sparkling decorations on the Christmas tree. This charming bead canvas captures one of those simple, heartwarming moments that make the festive season feel so special.\n\nCarefully created with tiny beads, each detail comes together to form a colourful, textured piece of art. Whether displayed on a shelf, styled in a cosy corner, or given as a thoughtful gift, it's a little reminder to find joy in the smallest moments.\n\nA little piece of Christmas magic, made by hand.",
+      th: "มาทำความรู้จักเจ้าตัวน้อยขี้สงสัย ที่กำลังมองเครื่องประดับระยิบระยับบนต้นคริสต์มาสอย่างใกล้ชิด ผ้าใบลูกปัดชิ้นนี้บันทึกช่วงเวลาเรียบง่ายอันอบอุ่นหัวใจ ที่ทำให้เทศกาลแห่งความสุขพิเศษยิ่งขึ้น\n\nสร้างสรรค์อย่างประณีตด้วยลูกปัดเม็ดเล็กๆ ทุกรายละเอียดมารวมกันเป็นงานศิลปะที่เต็มไปด้วยสีสันและพื้นผิว จะวางไว้บนชั้น ตกแต่งมุมอบอุ่น หรือมอบเป็นของขวัญแสนใส่ใจ ก็เป็นเครื่องเตือนใจเล็กๆ ให้พบความสุขในช่วงเวลาเล็กๆ\n\nเวทมนตร์คริสต์มาสชิ้นน้อย ทำด้วยมือ",
     },
+    price: 250,
+    status: "available",
     materials: {
       en: "Seed beads and bugle beads on canvas",
       th: "ลูกปัดเม็ดเล็กและลูกปัดแก้วทรงยาวบนผ้าใบ",
+    },
+    technique: {
+      en: "Handmade beadwork, rearranged piece by piece",
+      th: "งานลูกปัดทำมือ จัดวางทีละเม็ดทีละชิ้น",
+    },
+    size: "10 cm x 10 cm x 1.3 cm",
+    variation: {
+      en: "Each piece is carefully handmade, so slight variations may occur.",
+      th: "แต่ละชิ้นทำด้วยมืออย่างพิถีพิถัน จึงอาจมีความแตกต่างเล็กน้อยได้",
+    },
+    note: {
+      en: "Colours may appear slightly different depending on your screen. As each piece is handmade, every canvas has its own little character.",
+      th: "สีอาจแตกต่างจากที่เห็นเล็กน้อยตามหน้าจอของคุณ เนื่องจากแต่ละชิ้นทำด้วยมือ ผ้าใบทุกชิ้นจึงมีเอกลักษณ์เล็กๆ เป็นของตัวเอง",
     },
     images: [
       "/bead-canvas/dog-christmas-tree-1.jpg",
