@@ -18,6 +18,7 @@ export default function ShippingPage() {
               <li>{t("shipItem1")}</li>
               <li>{t("shipItem2")}</li>
               <li>{t("shipItem3")}</li>
+              <li>{t("shipItemPay")}</li>
             </ul>
             <p className="ship-note">{t("shipDuties")}</p>
           </div>

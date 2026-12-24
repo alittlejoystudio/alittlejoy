@@ -81,6 +81,8 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
               <dd>
                 <Link href="/shipping">{t("canvasShippingVal")}</Link>
               </dd>
+              <dt>{t("canvasPayment")}</dt>
+              <dd>{t("canvasPaymentVal")}</dd>
             </dl>
             <p className="canvas-small">{pick(canvas.variation, lang)}</p>
             <p className="canvas-ask">{t("canvasAsk")}</p>

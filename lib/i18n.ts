@@ -17,6 +17,8 @@ const en = {
   canvasMadeVal: "By hand, one of a kind",
   canvasShipping: "Shipping",
   canvasShippingVal: "Worldwide, tracked",
+  canvasPayment: "Payment",
+  canvasPaymentVal: "PayPal for international orders",
   canvasPrice: "Price",
   canvasCollection: "Collection",
   canvasTechnique: "Technique",
@@ -122,6 +124,7 @@ const en = {
   shipItem1: "Production time: 1–3 business days (for beaded bouquet)",
   shipItem2: "Shipping: International tracked shipping",
   shipItem3: "Tracking details will be shared once your order has been dispatched.",
+  shipItemPay: "Payment: International orders are accepted, with payment by PayPal.",
   shipDuties:
     "Please note that any customs duties or import taxes imposed by the destination country are the responsibility of the buyer.",
   shipClosing: "Thank you for choosing handmade!",
@@ -206,6 +209,7 @@ const th: Dict = {
   shipItem1: "ระยะเวลาผลิต: 1–3 วันทำการ (สำหรับช่อดอกไม้ลูกปัด)",
   shipItem2: "การจัดส่ง: ระบบจัดส่งระหว่างประเทศพร้อมเลขติดตามพัสดุ",
   shipItem3: "เราจะแจ้งเลขติดตามพัสดุให้เมื่อจัดส่งสินค้าแล้ว",
+  shipItemPay: "การชำระเงิน: รับออเดอร์จากต่างประเทศ ชำระเงินผ่าน PayPal",
   shipDuties:
     "หมายเหตุ: ค่าภาษีศุลกากรหรือภาษีนำเข้าที่ประเทศปลายทางเรียกเก็บ ผู้ซื้อเป็นผู้รับผิดชอบ",
   shipClosing: "ขอบคุณที่เลือกงานทำมือ!",
@@ -225,6 +229,8 @@ const th: Dict = {
   canvasMadeVal: "ทำด้วยมือ ชิ้นเดียวในโลก",
   canvasShipping: "การจัดส่ง",
   canvasShippingVal: "จัดส่งทั่วโลก พร้อมเลขติดตามพัสดุ",
+  canvasPayment: "การชำระเงิน",
+  canvasPaymentVal: "ชำระผ่าน PayPal สำหรับออเดอร์ต่างประเทศ",
   canvasPrice: "ราคา",
   canvasCollection: "คอลเลกชัน",
   canvasTechnique: "เทคนิค",
