@@ -64,7 +64,7 @@ const en = {
 
   // Paint Me Pretty
   paintTitle: "Every little premium, delicate detail tells a story",
-  paintWorksTitle: "Painted by hand",
+  paintWorksTitle: "Designed and painted by A Little Joy Studio",
   paintText:
     "Your collection of hand-painted perfume bottles, glass bottles and decorative keepsakes. Each piece is made to order, perfect for weddings, celebrations, and meaningful moments.",
   paintCta: "Ask about a custom piece",
@@ -272,7 +272,7 @@ const th: Dict = {
   watchVideo: "ดูวิดีโอ",
 
   paintTitle: "ทุกรายละเอียดเล็กๆ อันประณีต ล้วนมีเรื่องราว",
-  paintWorksTitle: "เพ้นท์ด้วยมือ",
+  paintWorksTitle: "ออกแบบและเพ้นท์ด้วยมือโดย A Little Joy Studio",
   paintText:
     "คอลเลกชันขวดน้ำหอมเพ้นท์มือ ขวดแก้ว และของที่ระลึกตกแต่งบ้านของคุณ ทำตามสั่งทุกชิ้น เหมาะสำหรับงานแต่งงาน งานเฉลิมฉลอง และช่วงเวลาที่มีความหมาย",
   paintCta: "สอบถามงานสั่งทำ",
