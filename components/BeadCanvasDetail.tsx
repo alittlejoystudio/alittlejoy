@@ -13,8 +13,8 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
   const { email, instagram } = siteConfig.contact;
   const title = pick(canvas.title, lang);
   const items = [
-    ...canvas.images.map((src, i) => ({ kind: "image" as const, src, thumb: src, alt: canvas.imageAlts[i] })),
-    ...(canvas.videos ?? []).map((v) => ({ kind: "video" as const, src: v.src, thumb: v.poster, alt: v.alt })),
+    ...canvas.images.map((src, i) => ({ kind: "image" as const, src, thumb: src, alt: canvas.imageAlts[i], note: canvas.imageNotes?.[i] })),
+    ...(canvas.videos ?? []).map((v) => ({ kind: "video" as const, src: v.src, thumb: v.poster, alt: v.alt, note: undefined })),
   ];
   const current = items[active];
 
@@ -39,8 +39,9 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
               />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
-              <img className="canvas-main" src={current.src} alt={pick(current.alt, lang)} />
+              <img className={`canvas-main${current.note ? " wide" : ""}`} src={current.src} alt={pick(current.alt, lang)} />
             )}
+            {current.note && <p className="canvas-caption">{pick(current.note, lang)}</p>}
             {items.length > 1 && (
               <div className="canvas-thumbs">
                 {items.map((item, idx) => (

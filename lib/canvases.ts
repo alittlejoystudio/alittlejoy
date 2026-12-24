@@ -13,6 +13,7 @@ export type BeadCanvas = {
   status?: "available" | "sold"; // shows the tag on the photo. Leave out = available.
   images: string[]; // the first picture is the cover shown in the grid
   imageAlts: Localized[];
+  imageNotes?: Record<number, Localized>; // optional caption under a photo, keyed by its position in `images`
   videos?: { src: string; poster: string; alt: Localized }[]; // shown after the photos in the gallery
 };
 
@@ -52,10 +53,14 @@ export const beadCanvases: BeadCanvas[] = [
     images: [
       "/bead-canvas/dog-christmas-tree-1.jpg",
       "/bead-canvas/dog-christmas-tree-5.jpg",
-      "/bead-canvas/dog-christmas-tree-2.jpg",
-      "/bead-canvas/dog-christmas-tree-3.jpg",
-      "/bead-canvas/dog-christmas-tree-4.jpg",
+      "/bead-canvas/dog-christmas-tree-decor.jpg",
     ],
+    imageNotes: {
+      2: {
+        en: "This image shows an example of how A Pawsome Christmas could look when displayed as part of your home décor. Decorative props and styling accessories are for inspiration only and are not included with the purchase.",
+        th: "ภาพนี้เป็นตัวอย่างการจัดวาง A Pawsome Christmas เพื่อตกแต่งบ้านของคุณ อุปกรณ์ประกอบฉากและของตกแต่งในภาพใช้เพื่อเป็นแรงบันดาลใจเท่านั้น ไม่รวมอยู่ในการสั่งซื้อ",
+      },
+    },
     imageAlts: [
       {
         en: "A small square beaded canvas of a cream dog with brown ears and a red collar, sniffing a red bauble on a green bugle-bead Christmas tree against a purple sky",
@@ -65,20 +70,21 @@ export const beadCanvases: BeadCanvas[] = [
         en: "The beaded canvas seen from an angle, showing its depth and the painted edges",
         th: "ผ้าใบลูกปัดมองจากมุมเอียง เห็นความหนาและขอบที่ทาสี",
       },
-      { en: "Close-up of the dog's head in seed beads", th: "ภาพใกล้ของหัวน้องหมาที่ปักด้วยลูกปัดเม็ดเล็ก" },
-      { en: "Close-up of green bugle beads and baubles on the tree", th: "ภาพใกล้ของลูกปัดแก้วทรงยาวสีเขียวและลูกบอลบนต้นไม้" },
-      { en: "The beaded canvas held in a hand for scale", th: "ผ้าใบลูกปัดที่ถือไว้ในมือเพื่อให้เห็นขนาด" },
+      {
+        en: "A Pawsome Christmas in a light wooden frame on a shelf with festive home décor",
+        th: "A Pawsome Christmas ในกรอบไม้สีอ่อนบนชั้นวางพร้อมของตกแต่งบ้านธีมคริสต์มาส",
+      },
     ],
     videos: [
       {
-        src: "/bead-canvas/dog-christmas-tree-video-1.mp4",
-        poster: "/bead-canvas/dog-christmas-tree-video-1.jpg",
+        src: "/bead-canvas/dog-christmas-tree-video-3.mp4",
+        poster: "/bead-canvas/dog-christmas-tree-video-3.jpg",
         alt: { en: "Video: a close look at the beadwork", th: "วิดีโอ: ภาพใกล้ของงานลูกปัด" },
       },
       {
-        src: "/bead-canvas/dog-christmas-tree-video-2.mp4",
-        poster: "/bead-canvas/dog-christmas-tree-video-2.jpg",
-        alt: { en: "Video: the beaded canvas turning in the light", th: "วิดีโอ: ผ้าใบลูกปัดหมุนรับแสง" },
+        src: "/bead-canvas/dog-christmas-tree-video-4.mp4",
+        poster: "/bead-canvas/dog-christmas-tree-video-4.jpg",
+        alt: { en: "Video: the beaded canvas held in the hand", th: "วิดีโอ: ผ้าใบลูกปัดที่ถือไว้ในมือ" },
       },
     ],
   },

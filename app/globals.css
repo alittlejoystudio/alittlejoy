@@ -1752,6 +1752,18 @@ p {
   cursor: pointer;
 }
 
+.canvas-main.wide {
+  aspect-ratio: auto;
+}
+
+.canvas-caption {
+  margin: -4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-style: italic;
+}
+
 .canvas-main:is(video) {
   object-fit: contain;
   background: #000;
