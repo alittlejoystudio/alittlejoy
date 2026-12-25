@@ -17,6 +17,7 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
     ...(canvas.videos ?? []).map((v) => ({ kind: "video" as const, src: v.src, thumb: v.poster, alt: v.alt, note: undefined })),
   ];
   const current = items[active];
+  const go = (d: number) => setActive((a) => (a + d + items.length) % items.length);
 
   return (
     <section className="section canvas-page">
@@ -26,21 +27,33 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
         </Link>
         <div className="canvas-detail">
           <div className="canvas-gallery">
-            {current.kind === "video" ? (
-              <video
-                key={current.src}
-                className="canvas-main"
-                src={current.src}
-                poster={current.thumb}
-                controls
-                playsInline
-                preload="metadata"
-                aria-label={pick(current.alt, lang)}
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className={`canvas-main${current.note ? " wide" : ""}`} src={current.src} alt={pick(current.alt, lang)} />
-            )}
+            <div className="canvas-stage">
+              {current.kind === "video" ? (
+                <video
+                  key={current.src}
+                  className="canvas-main"
+                  src={current.src}
+                  poster={current.thumb}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={pick(current.alt, lang)}
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className={`canvas-main${current.note ? " wide" : ""}`} src={current.src} alt={pick(current.alt, lang)} />
+              )}
+              {items.length > 1 && (
+                <>
+                  <button type="button" className="canvas-arrow prev" onClick={() => go(-1)} aria-label="Previous photo">
+                    ‹
+                  </button>
+                  <button type="button" className="canvas-arrow next" onClick={() => go(1)} aria-label="Next photo">
+                    ›
+                  </button>
+                </>
+              )}
+            </div>
             {current.note && <p className="canvas-caption">{pick(current.note, lang)}</p>}
             {items.length > 1 && (
               <div className="canvas-thumbs">
