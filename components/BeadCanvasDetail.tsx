@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLang, pick } from "@/lib/lang";
 import { siteConfig } from "@/lib/config";
@@ -10,6 +10,7 @@ import type { BeadCanvas } from "@/lib/canvases";
 export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
   const { lang, t } = useLang();
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
   const { email, instagram } = siteConfig.contact;
   const title = pick(canvas.title, lang);
   const items = [
@@ -18,6 +19,23 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
   ];
   const current = items[active];
   const go = (d: number) => setActive((a) => (a + d + items.length) % items.length);
+
+  // Full-screen viewer: Esc closes, arrow keys move, page scroll is locked while it is open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      else if (e.key === "ArrowRight") setActive((a) => (a + 1) % items.length);
+      else if (e.key === "ArrowLeft") setActive((a) => (a - 1 + items.length) % items.length);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open, items.length]);
 
   return (
     <section className="section canvas-page">
@@ -41,17 +59,12 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className={`canvas-main${current.note ? " wide" : ""}`} src={current.src} alt={pick(current.alt, lang)} />
-              )}
-              {items.length > 1 && (
-                <>
-                  <button type="button" className="canvas-arrow prev" onClick={() => go(-1)} aria-label="Previous photo">
-                    ‹
-                  </button>
-                  <button type="button" className="canvas-arrow next" onClick={() => go(1)} aria-label="Next photo">
-                    ›
-                  </button>
-                </>
+                <img
+                className={`canvas-main zoomable${current.note ? " wide" : ""}`}
+                src={current.src}
+                alt={pick(current.alt, lang)}
+                onClick={() => setOpen(true)}
+              />
               )}
             </div>
             {current.note && <p className="canvas-caption">{pick(current.note, lang)}</p>}
@@ -132,6 +145,51 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
           </div>
         </div>
       </div>
+      {open && (
+        <div className="canvas-lightbox" role="dialog" aria-modal="true" aria-label={title} onClick={() => setOpen(false)}>
+          <button type="button" className="lb-close" onClick={() => setOpen(false)} aria-label="Close">
+            ×
+          </button>
+          <div className="lb-stage" onClick={(e) => e.stopPropagation()}>
+            {current.kind === "video" ? (
+              <video key={current.src} src={current.src} poster={current.thumb} controls autoPlay playsInline aria-label={pick(current.alt, lang)} />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={current.src} alt={pick(current.alt, lang)} />
+            )}
+            {current.note && <p className="lb-caption">{pick(current.note, lang)}</p>}
+          </div>
+          {items.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="lb-arrow prev"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  go(-1);
+                }}
+                aria-label="Previous photo"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="lb-arrow next"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  go(1);
+                }}
+                aria-label="Next photo"
+              >
+                ›
+              </button>
+              <p className="lb-count">
+                {active + 1} / {items.length}
+              </p>
+            </>
+          )}
+        </div>
+      )}
     </section>
   );
 }

@@ -2037,30 +2037,72 @@ p {
   color: var(--muted);
 }
 
-/* Gallery arrows */
-.canvas-stage { position: relative; }
-.canvas-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.88);
-  color: var(--espresso);
-  font-size: 26px;
-  line-height: 1;
-  padding: 0 0 3px;
+/* Full-screen photo viewer */
+.canvas-main.zoomable { cursor: zoom-in; }
+.canvas-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #141311;
   display: grid;
   place-items: center;
+  padding: 56px 72px;
+}
+.lb-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  max-height: 100%;
+}
+.lb-stage img,
+.lb-stage video {
+  max-width: min(100%, 1200px);
+  max-height: calc(100vh - 210px);
+  object-fit: contain;
+  background: #000;
+}
+.lb-stage img { background: transparent; }
+.lb-caption {
+  max-width: 640px;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.78);
+}
+.lb-close,
+.lb-arrow {
+  position: absolute;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
   transition: background 0.15s ease;
 }
-.canvas-arrow:hover { background: #fff; }
-.canvas-arrow.prev { left: 10px; }
-.canvas-arrow.next { right: 10px; }
+.lb-close:hover,
+.lb-arrow:hover { background: rgba(255, 255, 255, 0.28); }
+.lb-close { top: 16px; right: 16px; width: 44px; height: 44px; font-size: 30px; line-height: 1; padding-bottom: 3px; }
+.lb-arrow { top: 50%; transform: translateY(-50%); width: 52px; height: 52px; font-size: 34px; line-height: 1; padding-bottom: 4px; }
+.lb-arrow.prev { left: 14px; }
+.lb-arrow.next { right: 14px; }
+.lb-count {
+  position: absolute;
+  top: 28px;
+  left: 24px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7);
+}
 @media (max-width: 600px) {
-  .canvas-arrow { width: 34px; height: 34px; font-size: 22px; }
+  .canvas-lightbox { padding: 56px 8px 48px; }
+  .lb-arrow { width: 42px; height: 42px; font-size: 28px; }
+  .lb-arrow.prev { left: 6px; }
+  .lb-arrow.next { right: 6px; }
 }
