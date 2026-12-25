@@ -150,7 +150,7 @@ export default function BeadCanvasDetail({ canvas }: { canvas: BeadCanvas }) {
           <button type="button" className="lb-close" onClick={() => setOpen(false)} aria-label="Close">
             ×
           </button>
-          <div className="lb-stage" onClick={(e) => e.stopPropagation()}>
+          <div className={`lb-stage${current.note ? " has-note" : ""}`} onClick={(e) => e.stopPropagation()}>
             {current.kind === "video" ? (
               <video key={current.src} src={current.src} poster={current.thumb} controls autoPlay playsInline aria-label={pick(current.alt, lang)} />
             ) : (

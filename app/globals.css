@@ -2046,7 +2046,7 @@ p {
   background: #141311;
   display: grid;
   place-items: center;
-  padding: 56px 72px;
+  padding: 40px 72px;
 }
 .lb-stage {
   display: flex;
@@ -2059,11 +2059,12 @@ p {
 .lb-stage img,
 .lb-stage video {
   max-width: min(100%, 1200px);
-  max-height: calc(100vh - 210px);
+  max-height: calc(100vh - 110px);
   object-fit: contain;
   background: #000;
 }
 .lb-stage img { background: transparent; }
+.lb-stage.has-note img { max-height: calc(100vh - 210px); }
 .lb-caption {
   max-width: 640px;
   margin: 0;
