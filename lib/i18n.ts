@@ -152,6 +152,7 @@ const en = {
   customText:
     "Hand-painted bottles and keepsakes are made just for you. Send us your idea and we'll take it from there.",
   contactEmail: "Email us",
+  footerEmail: "Email",
   contactInstagram: "Instagram",
   contactLine: "LINE",
 
@@ -358,6 +359,7 @@ const th: Dict = {
   customText:
     "ขวดเพ้นท์มือและของที่ระลึกทำเพื่อคุณโดยเฉพาะ ส่งไอเดียของคุณมาได้เลย แล้วเราจะดูแลต่อให้",
   contactEmail: "ส่งอีเมลหาเรา",
+  footerEmail: "อีเมล",
   contactInstagram: "Instagram",
   contactLine: "LINE",
 

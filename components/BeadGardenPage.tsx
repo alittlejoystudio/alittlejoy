@@ -17,7 +17,6 @@ export default function BeadGardenPage() {
             {/* LOGO: public/logo/seal-dusty-rose.svg. For the blush version use /logo/seal-blush.svg */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero-seal" src="/logo/seal-botanical.svg" alt="A Little Joy Studio" width="150" height="150" />
-            <p className="eyebrow">{t("tagline")}</p>
             <h1>
               {(() => {
                 const [first, ...rest] = t("heroTitle").split(", ");

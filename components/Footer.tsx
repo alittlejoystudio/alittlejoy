@@ -13,6 +13,7 @@ export default function Footer() {
         <p className="footer-tagline">{t("tagline")}</p>
         <p className="footer-links">
           <Link href="/shipping">{t("shipTitle")}</Link>
+          {siteConfig.contact.email && <a href={`mailto:${siteConfig.contact.email}`}>{t("footerEmail")}</a>}
           {siteConfig.contact.instagram && (
             <a href={instagramUrl(siteConfig.contact.instagram)} target="_blank" rel="noopener noreferrer">
               {t("contactInstagram")}
