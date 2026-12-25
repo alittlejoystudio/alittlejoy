@@ -15,6 +15,7 @@ export default function Header() {
     { href: "/bead-garden", label: t("navBeadGarden"), match: (p: string) => p.startsWith("/bead-garden") },
     { href: "/paint-me-pretty", label: t("navPaintMePretty"), match: (p: string) => p.startsWith("/paint-me-pretty") },
     { href: "/live-events", label: t("navLiveEvents"), match: (p: string) => p.startsWith("/live-events") },
+    { href: "/about", label: t("navAbout"), match: (p: string) => p.startsWith("/about") },
   ];
 
   return (
